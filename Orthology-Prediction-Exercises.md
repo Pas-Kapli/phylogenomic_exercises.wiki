@@ -1,0 +1,92 @@
+ 
+
+short2
+OrthoFinder assigned 243795 genes (89.1% of total) to 33996 orthogroups. Fifty percent of all genes were in orthogroups with 9 or more genes (G50 was 9) and were contained in the largest 7381 orthogroups (O50 was 7381). There were 3956 orthogroups with all species present and 176 of these consisted entirely of single-copy genes.
+
+Long
+OrthoFinder assigned 235681 genes (89.4% of total) to 36991 orthogroups. Fifty percent of all genes were in orthogroups with 8 or more genes (G50 was 8) and were contained in the largest 8265 orthogroups (O50 was 8265). There were 3256 orthogroups with all species present and 95 of these consisted entirely of single-copy genes.
+
+## Datasets
+
+
+## Orthofinder
+For the phylogenetic analyses, we don't need to perform the second step of the analysis which is XXX. By using the ```-og``` option the program will stop after inferring the orthogroups. With ```-t``` we define the number of threads available for the program and with ```-f``` the folder that contains the proteomes. 
+
+A detailed description of the Orthofinder options can be found [here](https://github.com/davidemms/OrthoFinder#what-orthofinder-provides)
+
+```
+OrthoFinder/orthofinder -t 20 -og -f FOLDER_THAT_CONTAINS_FASTA_FILES
+```
+With 20 threads the approximate running time is ~20 minutes
+
+## Orthofinder output
+By the end of the orthofinder run several things will have been printed on the screen. 
+An important piece of information that helps us evaluate the efficiency of the analysis is the following:
+
+```
+OrthoFinder assigned 235681 genes (89.4% of total) to 36991 orthogroups. 
+Fifty percent of all genes were in orthogroups with 8 or more genes (G50 was 8) 
+and were contained in the largest 8265 orthogroups (O50 was 8265). 
+There were 3256 orthogroups with all species present and 95 of these consisted entirely of single-copy genes.
+```
+That’s pretty good, in general, it’s nice to see at least 80% of your genes assigned to orthogroups.
+
+Within the FOLDER_THAT_CONTAINS_FASTA_FILES there will be a new folder called "Orthofinder" and within that another with the Results "Results_DATE". If we do `ls` within the results folder we will see the following:
+```
+Citation.txt  Comparative_Genomics_Statistics  Log.txt  Orthogroups  Orthogroup_Sequences  Single_Copy_Orthologue_Sequences  WorkingDirectory
+```
+* The **Log.txt** file has information for the run
+```
+2021-10-20 12:00:20 : Started OrthoFinder version 2.5.4
+Command Line: OrthoFinder/orthofinder -t 20 -og -f LONG_BRANCHES/
+
+WorkingDirectory_Base: /home/kaplipa/Paschalis_AA/LONG_BRANCHES/OrthoFinder/Results_Oct20/WorkingDirectory/
+
+Species used:
+0: CNID.STYPIS.aa.fasta
+1: CTEN.MNELEI.aa.fasta
+2: HEMI.SCHCAL.aa.fasta
+3: NEMD.PLESAM.aa.fasta
+4: PLAT.MACLIG.aa.fasta
+5: XENA.XENBOC.aa.fasta
+
+FN_Orthogroups: /home/kaplipa/Paschalis_AA/LONG_BRANCHES/OrthoFinder/Results_Oct20/WorkingDirectory/clusters_OrthoFinder_I1.5.txt_id_pairs.txt
+2021-10-20 12:19:48 : OrthoFinder run completed
+```
+* The **"WorkingDirectory"** is not important it contains files created during the run
+* The **Comparative_Genomics_Statistics** folder there are three tab delimited files (tsv files): "Orthogroups_SpeciesOverlaps.tsv", "Statistics_Overall.tsv" and "Statistics_PerSpecies.tsv"
+
+Show a picture of one of the files. 
+
+* The **Single_Copy_Orthologue_Sequences** folder contains the orthogroups that were found to be single copy and present in all the species included in the analysis. These genes are the most important for the downstream phylogenetic analyses.
+
+* The **Orthogroups** folder XXX while the **Orthogroup_Sequences** is the main output of Orthofinder, that is the sequences of the orthogroups identified in the run. 
+
+
+
+
+####Subselect orthologues with specific thresholds
+python3 OGFilter.py -g Orthogroups/Orthogroups.GeneCount.tsv -s Orthogroup_Sequences/ -o output_0.9_2 -max_dupl 2 -min_species 0.9 
+ET: instant
+
+####Run mafft for all alignments in output_0.7_4
+for i in *fa; do mafft $i > ${i}.aln; done
+ET: 
+
+####Run iqtree for each of the mafft alignments:
+XXXX 
+---> this step is too long I need to have the files pre-estimated
+ET: 
+
+####Run Parafilter
+
+mkdir parafilter # within the output folder
+
+ls OG*sl > parafilter/fastas.txt
+ls OG*file > parafilter/trees.txt
+cp OG*sl parafilter/
+cp OG*file parafilter/
+
+while being in the output folder:
+python3 /home/kaplipa/Paschalis_AA/ParaFilter/ParaFilter.py -f parafilter/fastas.txt -t parafilter/trees.txt -w parafilter/ -n 6
+ET: instant
