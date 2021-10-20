@@ -1,8 +1,10 @@
-## Goal
+
+# Goal
 We want to perform orthology prediction at the level of the animal kingdom 
 
 FIGURE
 
+# Running the analysis
 ## Datasets
 We will perform the same analysis with three different datasets and try to interpret the differences. 
 All of them contain the six samples, but they differ in their distribution across the tree and their rate of evolution.
@@ -138,3 +140,4 @@ Once these are ready we run the actual script that removes the paralog copies
 ```
 python3 /home/kaplipa/Paschalis_AA/ParaFilter/ParaFilter.py -f parafilter/fastas.txt -t parafilter/trees.txt -w parafilter/ -n 6
 ```
+# Interpretation of results across the different datasets
