@@ -41,29 +41,27 @@ In the figure below we see the entire pipeline performed by Orthofinder. However
 By using the ```-og``` option the program will stop after inferring the orthogroups and with ```-f``` the folder that contains the proteomes.
 Finally, with ```-t``` we define the number of threads to be used for the diamond/blast searches, these tasks are highly parallelisable and therefore we would want to use as many threads as possible to speed up the analysis. For the shake of the exercise, we will use ``-t 1`` such that we don't waste computational resources. 
 
+The command for running Orthofinder is:
 ```
 OrthoFinder/orthofinder -t 1 -og -f dataset1
 ```
 *An exhaustive description of the Orthofinder options can be found [here](https://github.com/davidemms/OrthoFinder#what-orthofinder-provides)*
 
-With a single thread, the analysis runs too slow (~XX), so as soon as you see that it runs smoothly you can stop it, delete the output folder and download the results. The commands for these are as follows:
+With a single thread, the analysis runs too slow (~XX), so as soon as you see that it runs smoothly you can stop it, delete the output folder and download the results. The commands for these are:
 ```
 cd dataset1
 rm -r Orthofinder
 wget XXXX
 ```
 
-
-
 ## Orthofinder output
-By the end of the orthofinder run several things will have been printed on the screen. 
+By the end of the orthofinder run, several things will have been printed on the screen. 
 An important piece of information that helps us evaluate the efficiency of the analysis is the following:
 
 ```
-OrthoFinder assigned 235681 genes (89.4% of total) to 36991 orthogroups. 
-Fifty percent of all genes were in orthogroups with 8 or more genes (G50 was 8) 
-and were contained in the largest 8265 orthogroups (O50 was 8265). 
-There were 3256 orthogroups with all species present and 95 of these consisted entirely of single-copy genes.
+OrthoFinder assigned 235681 genes (89.4% of total) to 36991 orthogroups. Fifty percent of all genes were in orthogroups with 
+8 or more genes (G50 was 8) and were contained in the largest 8265 orthogroups (O50 was 8265). There were 3256 orthogroups with 
+all species present and 95 of these consisted entirely of single-copy genes.
 ```
 That’s pretty good, in general, it’s nice to see at least 80% of your genes assigned to orthogroups.
 
@@ -71,6 +69,8 @@ Within the FOLDER_THAT_CONTAINS_FASTA_FILES there will be a new folder called "O
 ```
 Citation.txt  Comparative_Genomics_Statistics  Log.txt  Orthogroups  Orthogroup_Sequences  Single_Copy_Orthologue_Sequences  WorkingDirectory
 ```
+*! A nice feature of the program is that if you rerun the analysis it will not overwrite the results it will create a new folder "Results" folder within "Orthofinder"*
+
 * The **Log.txt** file has information for the run
 ```
 2021-10-20 12:00:20 : Started OrthoFinder version 2.5.4
@@ -140,4 +140,4 @@ Once these are ready we run the actual script that removes the paralog copies
 ```
 python3 /home/kaplipa/Paschalis_AA/ParaFilter/ParaFilter.py -f parafilter/fastas.txt -t parafilter/trees.txt -w parafilter/ -n 6
 ```
-# Interpretation of results across the different datasets
+# Interpretation of results across the three datasets
