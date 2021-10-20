@@ -1,13 +1,15 @@
- 
+## Goal
+We want to perform orthology prediction at the level of the animal kingdom 
 
-short2
-OrthoFinder assigned 243795 genes (89.1% of total) to 33996 orthogroups. Fifty percent of all genes were in orthogroups with 9 or more genes (G50 was 9) and were contained in the largest 7381 orthogroups (O50 was 7381). There were 3956 orthogroups with all species present and 176 of these consisted entirely of single-copy genes.
-
-Long
-OrthoFinder assigned 235681 genes (89.4% of total) to 36991 orthogroups. Fifty percent of all genes were in orthogroups with 8 or more genes (G50 was 8) and were contained in the largest 8265 orthogroups (O50 was 8265). There were 3256 orthogroups with all species present and 95 of these consisted entirely of single-copy genes.
+FIGURE
 
 ## Datasets
+We will perform the same analysis with three different datasets and try to interpret the differences. 
+All of them contain the six samples, but they differ in their distribution across the tree and their of evolution.
 
+1. Biased sampling dataset
+2. Long branches dataset
+3. Short branches dataset
 
 ## Orthofinder
 For the phylogenetic analyses, we don't need to perform the second step of the analysis which is XXX. By using the ```-og``` option the program will stop after inferring the orthogroups. With ```-t``` we define the number of threads available for the program and with ```-f``` the folder that contains the proteomes. 
@@ -63,30 +65,44 @@ Show a picture of one of the files.
 * The **Orthogroups** folder XXX while the **Orthogroup_Sequences** is the main output of Orthofinder, that is the sequences of the orthogroups identified in the run. 
 
 
+`
 
+## Select orthogroups under specific criteria
 
-####Subselect orthologues with specific thresholds
+Why is this necessary and information about the github link of the scripts
+
+```
 python3 OGFilter.py -g Orthogroups/Orthogroups.GeneCount.tsv -s Orthogroup_Sequences/ -o output_0.9_2 -max_dupl 2 -min_species 0.9 
-ET: instant
+```
 
-####Run mafft for all alignments in output_0.7_4
+The selected orthogroups are within the output_0.9_2 folder
+
+## Remove paralogs for selected orthogroups
+
+To identify and remove the paralogs we need to build an alignment and subsequently a gene tree. 
+
+### Alignment mafft for all alignments in output_0.7_4
+```
 for i in *fa; do mafft $i > ${i}.aln; done
-ET: 
+``` 
 
-####Run iqtree for each of the mafft alignments:
+### Gene tree with raxml-ng:
 XXXX 
 ---> this step is too long I need to have the files pre-estimated
 ET: 
 
-####Run Parafilter
+### Filter out paralogous copies
 
-mkdir parafilter # within the output folder
-
+Withing the output folder we create a new directory  and do the following:
+```
+mkdir parafilter
 ls OG*sl > parafilter/fastas.txt
 ls OG*file > parafilter/trees.txt
 cp OG*sl parafilter/
 cp OG*file parafilter/
+```
 
-while being in the output folder:
+Once these are ready we run the actual script that removes the paralog copies
+```
 python3 /home/kaplipa/Paschalis_AA/ParaFilter/ParaFilter.py -f parafilter/fastas.txt -t parafilter/trees.txt -w parafilter/ -n 6
-ET: instant
+```
