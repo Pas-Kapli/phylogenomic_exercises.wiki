@@ -5,21 +5,53 @@ FIGURE
 
 ## Datasets
 We will perform the same analysis with three different datasets and try to interpret the differences. 
-All of them contain the six samples, but they differ in their distribution across the tree and their of evolution.
+All of them contain the six samples, but they differ in their distribution across the tree and their rate of evolution.
 
-1. Biased sampling dataset
-2. Long branches dataset
-3. Short branches dataset
+1. Biased sampling dataset LINK
+2. Long branches dataset LINK
+3. Short branches dataset LINK
+
+Within your home directory create a folder called "Orthology_prediction_exercise" and within it a separate folder for each dataset
+```
+mkdir Orthology_prediction_exercise
+cd Orthology_prediction_exercise
+mkdir dataset1
+mkdir dataset2
+mkdir dataset3
+```
+Download in each folder the equivalent dataset
+```
+cd dataset1
+wget XXXXXX
+cd ../dataset2
+wget XXXXXX
+cd ../dataset3
+wget XXXXXX
+```
+
+For the remaining tutorial, we will do the analyses only for dataset1. The same steps can be followed for dataset2 and dataset3. 
 
 ## Orthofinder
-For the phylogenetic analyses, we don't need to perform the second step of the analysis which is XXX. By using the ```-og``` option the program will stop after inferring the orthogroups. With ```-t``` we define the number of threads available for the program and with ```-f``` the folder that contains the proteomes. 
+In the figure below we see the entire pipeline performed by Orthofinder. However, for the purposed of building a phylogenetic supermatrix we only need to perform the ortholog prediction step that is shown in the square with the dashed line. 
 
-A detailed description of the Orthofinder options can be found [here](https://github.com/davidemms/OrthoFinder#what-orthofinder-provides)
+<img src="https://github.com/davidemms/OrthoFinder/blob/master/assets/Workflow.png" alt="drawing" width="600"/>
+
+By using the ```-og``` option the program will stop after inferring the orthogroups and with ```-f``` the folder that contains the proteomes.
+Finally, with ```-t``` we define the number of threads to be used for the diamond/blast searches, these tasks are highly parallelisable and therefore we would want to use as many threads as possible to speed up the analysis. For the shake of the exercise, we will use ``-t 1`` such that we don't waste computational resources. 
 
 ```
-OrthoFinder/orthofinder -t 20 -og -f FOLDER_THAT_CONTAINS_FASTA_FILES
+OrthoFinder/orthofinder -t 1 -og -f dataset1
 ```
-With 20 threads the approximate running time is ~20 minutes
+*An exhaustive description of the Orthofinder options can be found [here](https://github.com/davidemms/OrthoFinder#what-orthofinder-provides)*
+
+With a single thread, the analysis runs too slow (~XX), so as soon as you see that it runs smoothly you can stop it, delete the output folder and download the results. The commands for these are as follows:
+```
+cd dataset1
+rm -r Orthofinder
+wget XXXX
+```
+
+
 
 ## Orthofinder output
 By the end of the orthofinder run several things will have been printed on the screen. 
