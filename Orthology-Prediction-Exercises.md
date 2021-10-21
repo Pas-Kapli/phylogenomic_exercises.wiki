@@ -36,7 +36,7 @@ For the remaining tutorial, we will do the analyses only for dataset1. The same 
 ## Orthofinder
 In the figure below we see the entire pipeline performed by Orthofinder. However, for the purposed of building a phylogenetic supermatrix we only need to perform the ortholog prediction step that is shown in the square with the dashed line. 
 
-<img src="https://github.com/davidemms/OrthoFinder/blob/master/assets/Workflow.png" alt="drawing" width="600"/>
+<img src="https://github.com/davidemms/OrthoFinder/blob/master/assets/Workflow.png" class="centerImage" alt="drawing" width="600"/>
 
 By using the ```-og``` option the program will stop after inferring the orthogroups and with ```-f``` the folder that contains the proteomes.
 Finally, with ```-t``` we define the number of threads to be used for the diamond/blast searches, these tasks are highly parallelisable and therefore we would want to use as many threads as possible to speed up the analysis. For the shake of the exercise, we will use ``-t 1`` such that we don't waste computational resources. 
@@ -47,7 +47,7 @@ OrthoFinder/orthofinder -t 1 -og -f dataset1
 ```
 *An exhaustive description of the Orthofinder options can be found [here](https://github.com/davidemms/OrthoFinder#what-orthofinder-provides)*
 
-With a single thread, the analysis runs too slow (~XX), so as soon as you see that it runs smoothly you can stop it, delete the output folder and download the results. The commands for these are:
+With a single thread, the analysis runs too slow (~2h), so after you execute it and verify it is running you can stop it, delete the output folder and download the results. The commands for these are:
 ```
 cd dataset1
 rm -r Orthofinder
@@ -99,21 +99,22 @@ Show a picture of one of the files.
 * The **Orthogroups** folder XXX while the **Orthogroup_Sequences** is the main output of Orthofinder, that is the sequences of the orthogroups identified in the run. 
 
 
-`
-
 ## Select orthogroups under specific criteria
+In the ideal case that the single-copy orthologues are many, we can stop our analysis in the previous step and proceed with the phylogenomic pipeline. This can be the case when the taxa we are working on are closely related. 
 
-Why is this necessary and information about the github link of the scripts
+However, the deeper the divergence among the samples the fewer the single-copy we expect to identify. To expand our gene collection, we can relax our ortholog selection criteria by allowing missing taxa and/or more copies per gene. 
 
+For this task, we can use the ```OGFilter.py``` script available [here]
+The script parses the Orthogroups.GeneCount.tsv file in the Orthogroups and identifies the orthogroups that pass our selection criteria, e.g.:
 ```
 python3 OGFilter.py -g Orthogroups/Orthogroups.GeneCount.tsv -s Orthogroup_Sequences/ -o output_0.9_2 -max_dupl 2 -min_species 0.9 
 ```
-
 The selected orthogroups are within the output_0.9_2 folder
 
 ## Remove paralogs for selected orthogroups
+If we have allowed multiple copies per gene (i.e., ```-max_dupl``` > 1)  we need to perform one extra step, to avoid the following situations:
 
-To identify and remove the paralogs we need to build an alignment and subsequently a gene tree. 
+To do achieve this we need to infer gene-trees and prune the paralogs with ```Paraphylter.py``` script available [here](https://github.com/pnatsi/ParaFilter) - or anything similar.
 
 ### Alignment mafft for all alignments in output_0.7_4
 ```
@@ -127,7 +128,7 @@ ET:
 
 ### Filter out paralogous copies
 
-Withing the output folder we create a new directory  and do the following:
+Withing the output folder we create a new directory and do the following:
 ```
 mkdir parafilter
 ls OG*sl > parafilter/fastas.txt
