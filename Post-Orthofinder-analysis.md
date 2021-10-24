@@ -27,6 +27,11 @@ ET:
 
 ### Filter out paralogous copies
 
+Make single line
+```
+for i in *fa; do ~/Paschalis_AA/TOOLS/fasta_sl.py $i; done
+```
+
 Withing the output folder we create a new directory and do the following:
 ```
 mkdir parafilter
