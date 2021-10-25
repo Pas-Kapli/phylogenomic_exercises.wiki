@@ -57,15 +57,15 @@ Within your home directory create a folder called "Orthology_prediction_exercise
 ```
 mkdir Orthology_prediction_exercise
 cd Orthology_prediction_exercise
-mkdir dataset1
-mkdir dataset2
+mkdir LONG_BRANCHES
+mkdir SHORT_BRANCHES
 ```
 Download in each folder the equivalent dataset
 ```
-cd dataset1
-wget XXXXXX
-cd ../dataset2
-wget XXXXXX
+cd LONG_BRANCHES
+wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/long_samples.tar.gz?raw=true > long_samples.tar.gz
+cd ../LONG_BRANCHES
+wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/short_samples.tar.gz?raw=true > short_samples.tar.gz
 ```
 
 For the remaining tutorial, we will do the analyses only for dataset1, but the same steps apply for dataset2. After downloading the datasets we continue with ["How to run Orthofinder"](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Orthofinder-run-and-output)
