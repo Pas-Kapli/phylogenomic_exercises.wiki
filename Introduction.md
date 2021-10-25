@@ -34,7 +34,11 @@ An overview of the functions performed by orthogroup are summarised in the figur
 
 Essentially, Orthofinder identifies hierarchical orthogroups. Initially, it identifies the orthogroups for the root using a distance-based approach (a). Subsequently, it can infer rooted species-trees and gene-trees and identify orthogroups for all nodes of the species tree (b-f). Finally, it provides a set of summaries and statistics that can be used in comparative genomic questions (i,h). Importantly, it only provides pairwise orthologs (g) and single-copy genes present for all species.
 
-For the purposes of phylogenetic inference, we only need to run the first part of Orthofinder (a). 
+For the purposes of phylogenetic inference, we only need to run the first part of Orthofinder (a), the details of which are shown in the figure below [Emms & Kelly, 2015](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-015-0721-2)
+
+<br/><br/>
+<img src="https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/orthology/figures/orthograph_first.webp" class="centerImage" alt="drawing" width="500"/>
+<br/>
 
 The code of the software and installation instructions can be found [here](https://github.com/davidemms/OrthoFinder).
 
@@ -46,12 +50,8 @@ We will use Orthofinder to identify orthologous groups at the animal kingdom lev
 **Figure of the animal phylogeny by [Cannon et al., 2016](https://www.nature.com/articles/nature16520)*
 
 # Datasets
-We will perform the same analysis with three different datasets and try to interpret the differences. 
-All of them contain the six samples, but they differ in their distribution across the tree and their rate of evolution.
-
-1. Biased sampling dataset LINK
-2. Long branches dataset LINK
-3. Short branches dataset LINK
+We will perform the same analysis with two different datasets and try to interpret the differences. 
+Both of them contain six samples, but they differ in their rate of evolution.
 
 Within your home directory create a folder called "Orthology_prediction_exercise" and within it a separate folder for each dataset
 ```
@@ -59,7 +59,6 @@ mkdir Orthology_prediction_exercise
 cd Orthology_prediction_exercise
 mkdir dataset1
 mkdir dataset2
-mkdir dataset3
 ```
 Download in each folder the equivalent dataset
 ```
@@ -67,8 +66,6 @@ cd dataset1
 wget XXXXXX
 cd ../dataset2
 wget XXXXXX
-cd ../dataset3
-wget XXXXXX
 ```
 
-For the remaining tutorial, we will do the analyses only for dataset1. The same steps can be followed for dataset2 and dataset3. 
+For the remaining tutorial, we will do the analyses only for dataset1, but the same steps apply for dataset2. After downloading the datasets we continue with ["How to run Orthofinder"](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Orthofinder-run-and-output)
