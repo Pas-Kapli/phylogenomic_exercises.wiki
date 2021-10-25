@@ -62,3 +62,5 @@ FN_Orthogroups: /home/kaplipa/Paschalis_AA/LONG_BRANCHES/OrthoFinder/Results_Oct
 * The **Single_Copy_Orthologue_Sequences** folder contains the orthogroups that were found to be single copy *and* present in all the species included in the analysis. *These genes are ideal for the downstream phylogenetic analyses*.
 
 * The **Orthogroups** folder contains information per orthologous group (e.g., how many copies per species, which exact sequence codes for each species correspond to each group etc.). The **Orthogroup_Sequences** is the main output of Orthofinder, that is the actual sequences of the orthogroups identified in the run. 
+
+Next we will discuss the ["Post Orthofinder analysis"](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Post-Orthofinder-analysis)
