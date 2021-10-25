@@ -64,8 +64,10 @@ Download in each folder the equivalent dataset
 ```
 cd LONG_BRANCHES
 wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/long_samples.tar.gz?raw=true > long_samples.tar.gz
+tar -xvzf long_samples.tar.gz
 cd ../SHORT_BRANCHES
 wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/short_samples.tar.gz?raw=true > short_samples.tar.gz
+tar -xvzf short_samples.tar.gz
 ```
 
 For the remaining tutorial, we will do the analyses only for dataset1, but the same steps apply for dataset2. After downloading the datasets we continue with ["How to run Orthofinder"](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Orthofinder-run-and-output)
