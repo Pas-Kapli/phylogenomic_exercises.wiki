@@ -64,7 +64,7 @@ Download in each folder the equivalent dataset
 ```
 cd LONG_BRANCHES
 wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/long_samples.tar.gz?raw=true > long_samples.tar.gz
-cd ../LONG_BRANCHES
+cd ../SHORT_BRANCHES
 wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/short_samples.tar.gz?raw=true > short_samples.tar.gz
 ```
 
