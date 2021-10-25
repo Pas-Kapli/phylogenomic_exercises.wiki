@@ -21,11 +21,13 @@ wget XXXX
 # Orthofinder output
 By the end of the run, several things will have been printed on the screen. 
 
-Screen
+<br/>
+<img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/figures/screen_output.png" class="centerImage" alt="drawing" width="1000"/>
+<br/>
 
 An important piece of information that helps us evaluate the efficiency of the analysis is shown with the red box. This informs us that > 80% or the sequences we provided were assigned in orthogroups, which is very good, particularly considering how divergent the involved species are. 
 
-Within the FOLDER_THAT_CONTAINS_FASTA_FILES there will be a new folder called "Orthofinder" and within that another with the Results "Results_DATE". If we do `ls` within the results folder we will see the following:
+Within the "dataset1" folder there will be a new folder called "Orthofinder" and within that another with the Results "Results_DATE" (DATE will be the same as the date you ran the analysis). If we list the contents of the results folder, with `ls`, we will see the following:
 
 ```
 Citation.txt  Comparative_Genomics_Statistics  Log.txt  Orthogroups  Orthogroup_Sequences  Single_Copy_Orthologue_Sequences  WorkingDirectory
@@ -53,8 +55,10 @@ FN_Orthogroups: /home/kaplipa/Paschalis_AA/LONG_BRANCHES/OrthoFinder/Results_Oct
 * The **"WorkingDirectory"** is not important it contains files created during the run
 * The **Comparative_Genomics_Statistics** folder there are three tab delimited files (tsv files): "Orthogroups_SpeciesOverlaps.tsv", "Statistics_Overall.tsv" and "Statistics_PerSpecies.tsv"
 
-Show a picture of one of the files. 
+<br/>
+<img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/figures/screen_output2.png" class="centerImage" alt="drawing" width="1000"/>
+<br/>
 
-* The **Single_Copy_Orthologue_Sequences** folder contains the orthogroups that were found to be single copy and present in all the species included in the analysis. These genes are the most important for the downstream phylogenetic analyses.
+* The **Single_Copy_Orthologue_Sequences** folder contains the orthogroups that were found to be single copy *and* present in all the species included in the analysis. *These genes are ideal for the downstream phylogenetic analyses*.
 
-* The **Orthogroups** folder XXX while the **Orthogroup_Sequences** is the main output of Orthofinder, that is the sequences of the orthogroups identified in the run. 
+* The **Orthogroups** folder contains information per orthologous group (e.g., how many copies per species, which exact sequence codes for each species correspond to each group etc.). The **Orthogroup_Sequences** is the main output of Orthofinder, that is the actual sequences of the orthogroups identified in the run. 
