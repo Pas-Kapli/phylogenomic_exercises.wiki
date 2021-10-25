@@ -13,10 +13,12 @@ OrthoFinder/orthofinder -t 1 -og -f dataset1
 With a single thread, the analysis runs too slow (~2h), so after you execute it and verify it is running you can stop it, delete the output folder and download the results. The commands for these are:
 
 ```
-cd dataset1
+cd LONG_BRANCHES
 rm -r Orthofinder
-wget XXXX
+wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/long_Results_Oct24.tar.gz?raw=true > long_Results_Oct24.tar.gz
+tar -xvzf long_Results_Oct24.tar.gz
 ```
+for the results of the short-branches dataset replace the HTTP link with this one: https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/short_Results_Oct24.tar.gz?raw=true
 
 # Orthofinder output
 By the end of the run, several things will have been printed on the screen. 
