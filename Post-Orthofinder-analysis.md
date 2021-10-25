@@ -3,7 +3,13 @@ In an ideal case, the single-copy orthologues are several and we can stop our qu
 
 However, the deeper the divergence among the samples the fewer the single-copy we expect to identify. To expand our gene collection, we can relax our ortholog selection criteria by allowing missing taxa and/or more copies per gene. 
 
-For this task, we can use the ```OGFilter.py``` script available [here]
+First, we need to download a set of scripts
+```
+wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/scripts.tar.gz?raw=true > scripts.tar.gz
+tar -xvzf scripts.tar.gz
+```
+
+For this task, we can use the ```OGFilter.py``` script originally available [here]
 The script parses the Orthogroups.GeneCount.tsv file in the "Orthogroups" folder and identifies the orthogroups that pass our selection criteria, e.g.:
 ```
 python3 OGFilter.py -g Orthogroups/Orthogroups.GeneCount.tsv -s Orthogroup_Sequences/ -o output_0.9_2 -max_dupl 2 -min_species 0.9 
