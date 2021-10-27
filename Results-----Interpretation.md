@@ -11,7 +11,7 @@ Orthogroups all species	2741     3793
 Single-copy orthogroups	14       46
 ```
 
-### 2. For the "Longs" the orthogroups with just 1 species are many more compared to the "Shorts", while the opposite is true for the orthogourps with 6 species (results from Statistics_Overall.tsv).
+### 2. For the "Longs" the orthogroups with just 1 species are many more compared to the "Shorts", while the opposite is true for the orthogroups with 6 species (results from Statistics_Overall.tsv).
 
 ```
 --- Longs ---
@@ -66,4 +66,11 @@ PORI	5708*	5770*	6521*	4681*	5879*
 
 ### 4. Under the same relaxing criteria, there are more orthologroups for the "Shorts" (393) compared to the "Longs" (249)
 
-Overall, 
+## What is the source of the difference?
+
+In general, it is hard to pinpoint the source of the difference and particularly because it is not a single one. But we can make some hypotheses. 
+
+
+
+
+
