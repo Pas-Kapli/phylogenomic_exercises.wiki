@@ -4,7 +4,7 @@ Identifying homologous residues across genes entails aligning the genes, through
 
 The most commonly used methods adopt the *progressive approach*, including Muscle, Clustal and MAFFT. These methods first make a rough estimate of how similar each pair of sequences is and use this information to produce an approximate guide tree of relationships between sequences. They then build up the alignment by first aligning the most similar pair of sequences and progressively adding more distantly related sequences, according to the guide tree, to this fixed alignment. The major drawback of this approach is that the alignment errors early on propagate throughout the alignment of all sequences. To address this problem most of these aligners include refinement steps, in which they improve the guide tree and subsequently the alignment. Software like Prank adopt a much more biologically sensible approach, as it tries to identify independent insertions based on phylogenetic relationships.
 
-We will use a set of different multiple sequence alignment software ((muscle)[https://drive5.com/muscle5/], (clustal)[http://www.clustal.org/omega/], (mafft)[https://mafft.cbrc.jp/alignment/software/] and (prank)[https://www.ebi.ac.uk/research/goldman/software/prank]) to get an understanding of how different the alignment may be across popular software. 
+We will use a set of different multiple sequence alignment software ([muscle](https://drive5.com/muscle5/), [clustal](http://www.clustal.org/omega/), [mafft](https://mafft.cbrc.jp/alignment/software/) and [prank](https://www.ebi.ac.uk/research/goldman/software/prank)) to get an understanding of how different the alignment may be across popular software. 
 
 ## Dataset
 The dataset we will use in this tutorial consists of 23 sequences of the envelope glycoprotein gp120 from different strains of human (HIV-1 and HIV-2) and simian (SIV) immunodeficiency virus. 
@@ -12,6 +12,8 @@ The dataset we will use in this tutorial consists of 23 sequences of the envelop
 <br/><br/>
 <img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/alignment/F1.large.jpg" class="centerImage" alt="drawing" width="600"/>
 <br/>
+
+_Figure from [Sharp and Hahn, 2011](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3234451/)_
 
 The protein consists of both conserved and variable regions. The variable regions of the protein are important to the virus' efficiency in interacting with the immune system of the host which ultimately affects its fitness. An increase in variability can result in significantly elevated levels of viral replication.
 
