@@ -127,4 +127,5 @@ grep " 0" Best_trees_3partitions_scaled.txt.rfdist | wc -l
 
 
 
-Which of the three runs was more accurate? Can you know why?
+Which of the three runs was more accurate? Any idea why?
+In which situations would you expect the "unlinked" branch lengths to be a good option?
