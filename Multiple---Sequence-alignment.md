@@ -7,11 +7,15 @@ The most commonly used methods adopt the *progressive approach*, including Muscl
 We will use a set of different multiple sequence alignment software ((muscle)[https://drive5.com/muscle5/], (clustal)[http://www.clustal.org/omega/], (mafft)[https://mafft.cbrc.jp/alignment/software/] and (prank)[https://www.ebi.ac.uk/research/goldman/software/prank]) to get an understanding of how different the alignment may be across popular software. 
 
 ## Dataset
-The dataset we will use in this tutorial consists of 23 sequences of the envelope glycoprotein gp120 from different strains of human (HIV-1 and HIV-2) and simian (SIV} immunodeficiency virus. 
+The dataset we will use in this tutorial consists of 23 sequences of the envelope glycoprotein gp120 from different strains of human (HIV-1 and HIV-2) and simian (SIV) immunodeficiency virus. 
+
+<br/><br/>
+<img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/alignment/F1.large.jpg" class="centerImage" alt="drawing" width="600"/>
+<br/>
 
 The protein consists of both conserved and variable regions. The variable regions of the protein are important to the virus' efficiency in interacting with the immune system of the host which ultimately affects its fitness. An increase in variability can result in significantly elevated levels of viral replication.
 
-The differences in alignment obtained by different software for these variable regions have two implications 1) they change our understanding of the virus evolution and 2) affect the design of drugs and treatment.
+The differences in alignment obtained by different software for these variable regions have two implications 1) they change our understanding of the virus evolution and 2) affect the design of drugs and treatment (gp120 was among the first targets of HIV vaccine research).
 
 The sequences were derived from the seed alignment of Pfam family [pf00516](http://pfam.xfam.org/family/pf00516), where you can find further information about the gp120 proteins. 
 
