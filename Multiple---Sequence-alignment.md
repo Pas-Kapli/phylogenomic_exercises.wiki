@@ -2,9 +2,9 @@
 
 Identifying homologous residues across genes entails aligning the genes, through the addition of gaps within the sequences so that, in the final multiple sequence alignment, the residues in each column of the alignment should have descended from the same ancestral residue. 
 
-The most commonly used methods adopt the *progressive approach*, including Muscle, Clustal and MAFFT. These methods first make a rough estimate of how similar each pair of sequences is and use this information to produce an approximate guide tree of relationships between sequences. They then build up the alignment by first aligning the most similar pair of sequences and progressively adding more distantly related sequences, according to the guide tree, to this fixed alignment. The major drawback of this approach is that the alignment errors early on propagate throughout the alignment of all sequences. To address this problem most of these aligners include refinement steps, in which they improve the guide tree and subsequently the alignment.
+The most commonly used methods adopt the *progressive approach*, including Muscle, Clustal and MAFFT. These methods first make a rough estimate of how similar each pair of sequences is and use this information to produce an approximate guide tree of relationships between sequences. They then build up the alignment by first aligning the most similar pair of sequences and progressively adding more distantly related sequences, according to the guide tree, to this fixed alignment. The major drawback of this approach is that the alignment errors early on propagate throughout the alignment of all sequences. To address this problem most of these aligners include refinement steps, in which they improve the guide tree and subsequently the alignment. Software like Prank adopt a much more biologically sensible approach, as it tries to identify independent insertions based on phylogenetic relationships.
 
-We will use a set of different multiple sequence alignment software ((muscle)[https://drive5.com/muscle5/], (clustal)[http://www.clustal.org/omega/], (mafft)[https://mafft.cbrc.jp/alignment/software/] and (prank)[https://www.ebi.ac.uk/research/goldman/software/prank]) to get an understanding of how different the alignment may be across software. 
+We will use a set of different multiple sequence alignment software ((muscle)[https://drive5.com/muscle5/], (clustal)[http://www.clustal.org/omega/], (mafft)[https://mafft.cbrc.jp/alignment/software/] and (prank)[https://www.ebi.ac.uk/research/goldman/software/prank]) to get an understanding of how different the alignment may be across popular software. 
 
 ## Dataset
 The dataset we will use in this tutorial consists of 23 sequences of the envelope glycoprotein gp120 from different strains of human (HIV-1 and HIV-2) and simian (SIV} immunodeficiency virus. 
@@ -61,7 +61,7 @@ etc.
 
 
 ## AlignStat
-Use (AlignStat)[http://alignstat.science.latrobe.edu.au/] to compare the different alignments.
+Use [AlignStat](http://alignstat.science.latrobe.edu.au/) to compare the different alignments.
 
 Load two of the selected alignments and click on the "Stack category proportions" and the "Calculate column score" boxes (as shown below).
 
@@ -70,6 +70,10 @@ Load two of the selected alignments and click on the "Stack category proportions
 <br/>
 
 AlignStat prints an overall score which is the sum of the match characters across alignments (as a proportion of characters that are not conserved gaps)
+
+<br/><br/>
+<img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/alignment/match_summary.png" class="centerImage" alt="drawing" width="700"/>
+<br/>
 
 Which alignments seems the most similar?
 
