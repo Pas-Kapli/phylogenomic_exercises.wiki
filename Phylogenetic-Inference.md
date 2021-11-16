@@ -1,7 +1,7 @@
 ## Phylogenetic inference exercise
 
-The aim of the exercise is to infer the phylogenetic relationships among four taxa under different conditions sing simulated datasets.
- dataset that has been XX and assess the impact of model violations 
+In this tutorial, we will use simulated data to observe the impact of model specification in phylogenetic inference. 
+For the simulations, we will use a four-taxon phylogeny that is vulnerable to long-branch attraction artefacts. In phylogenetic inference, we will use the maximum parsimony and maximum likelihood (ML) approaches under the correct and misspecified substitution models.
 
 Tree that we will use for the simulations
 
@@ -24,7 +24,10 @@ wget convert_phy_nex.sh
 wget guide.tre
 ```
 
-#### We will first simulate alignments of 100sites for four taxa under the JC model. The file with the instructions for the simulations look like this:
+#### Simulations under the JC
+We will first simulate alignments of 100sites for four taxa under the simplest possible model, Jukes-Cantor (JC). The JC model assumes the same frequencies for all nucleotides and the same exchangeability rates across all nucleotides. 
+
+We will simulate with "evolver", a software available with the [PAML](http://abacus.gene.ucl.ac.uk/software/paml.html) suite. Evolver requires a control file for the simulations, that contains the guide tree and the model parameters for the simulations. The control file is called "MCbase.dat" (already downloaded above) and it includes the following commands:
 ```
 0                * 0: paml format (mc.paml); 1:paup format (mc.nex)
 -1               * random number seed (odd number)
@@ -36,18 +39,27 @@ wget guide.tre
 0 0              * <alpha> <#categories for discrete gamma>
 ```
 
-#### Run evolver: 
+To run the simulations we just execute the following command:
 ```
 evolver 5 MCbase.dat
 ```
 
 #### Split the output in 100 alignment files:
+Evolver outputs a single file that contains all the simulated alignments, in this case 100 alignments. The output file is called "mc.paml". With the following two commands we first remove the blank lines from the file and then we split the file in 100 files, each containing one of the 100 alignments.
+
 ```
 sed -i '/^$/d' mc.paml
 split -n 100 mc.paml 100sites.
 ```
+Check one of the alignment files with the less command (scroll up and down with "PgUp" and "PgDn"):
 
-#### For each of the alignments run raxml-ng:
+```
+less 100sites.aa
+```
+
+#### Run Maximum Likelihood phylogenetic inference
+
+For each of the 100 alignments we well run a ML analysis with [raxml-ng](https://github.com/amkozlov/raxml-ng). We will use a for loop to perform the same analysis for all the alignments. We will assume the correct model (i.e. matching the simulation model),
 ```
 for i in 100sites.*; do raxml-ng --msa $i --model JC --threads 1; done
 ```
