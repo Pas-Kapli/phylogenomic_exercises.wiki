@@ -23,7 +23,7 @@ To download the dataset:
 ```
 mkdir msa_exercises
 cd msa_exercises
-wget LINKLINKLINKLINK PF00516_sequences.fasta
+wget https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/alignment/PF00516_sequences.fasta
 ```
 
 ## Alignment with different software
