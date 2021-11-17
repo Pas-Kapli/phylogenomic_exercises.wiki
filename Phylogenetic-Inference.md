@@ -44,27 +44,28 @@ To run the simulations we just execute the following command:
 evolver 5 MCbase.dat
 ```
 
-#### Split the output in 100 alignment files:
+#### Split the output into 100 alignment files:
 Evolver outputs a single file that contains all the simulated alignments, in this case 100 alignments. The output file is called "mc.paml". With the following two commands we first remove the blank lines from the file and then we split the file in 100 files, each containing one of the 100 alignments.
 
 ```
 sed -i '/^$/d' mc.paml
 split -n 100 mc.paml 100sites.
 ```
-Check one of the alignment files with the less command (scroll up and down with "PgUp" and "PgDn"):
 
+Check one of the alignment files with the less command (scroll up and down with "PgUp" and "PgDn"):
 ```
 less 100sites.aa
 ```
 
 #### Run Maximum Likelihood phylogenetic inference
 
-For each of the 100 alignments we well run a ML analysis with [raxml-ng](https://github.com/amkozlov/raxml-ng). We will use a for loop to perform the same analysis for all the alignments. We will assume the correct model (i.e. matching the simulation model),
+For each of the 100 alignments, we will run an ML analysis with [raxml-ng](https://github.com/amkozlov/raxml-ng). We will use a for loop to perform the same analysis for all the alignments. We will assume the correct model (i.e. matching the simulation model),
 ```
 for i in 100sites.*; do raxml-ng --msa $i --model JC --threads 1; done
 ```
 
-#### Summarise the Maximum Likelihood results:
+Summarise the Maximum Likelihood results:
+We the following commands we 1) collect all the ML trees in a single file ("100sites_best_trees.txt"), 2) delete all the raxml output files (we will make many more later and deleting them will help us keep the directory tidy), next 3) we will compare each of the ML trees to the true tree used in the simulations ("guide.tre"). The comparison will be done by means of the (Robinson-Foulds)[https://en.wikipedia.org/wiki/Robinson%E2%80%93Foulds_metric] (RF) distance. We will use [iqtree](http://www.iqtree.org/) to calculate the RF values; if two trees are identical the RF distance will be 0. Finally, 4) We will count in the output file from the previous step (ending in *rfdist) the number of times the RF distance was 0. This is equal to the number of ML trees that are identical to the true tree.
 ```
 cat 100sites.*.raxml.bestTree > 100sites_best_trees.txt
 rm *.raxml.*
@@ -72,13 +73,21 @@ iqtree -rf guide.tre 100sites_best_trees.txt
 grep " 0" 100sites_best_trees.txt.rfdist | wc -l
 ```
 
-#### For each alignments run Maximum Parsimony with Paup:
+#### Maximum Parsimony:
+For each of the alignments, we will also run a Maximum Parsimony analysis. First, we need to convert the phylip formated alignments from before to nexus and add the "paup block" at the end of the alignment (i.e., the commands that instruct the program PAUP how to do the maximum parsimony analysis). For the conversion, we will use the "convert_phy_nex.sh" script that we downloaded at the beginning. 
+
 ```
 for i in 100sites.*; do ./convert_phy_nex.sh 100 $i > $i.nexus; done
 for i in 100sites.*; do paup4a166_ubuntu64 100sites.aa.nexus; done
 ```
 
-#### Summarise the Maximum Parsimony results:
+Check one of the nexus formatted alignments with `less`:
+
+```
+less 100sites.aa.nexus
+```
+
+Similar to what we did before with the ML trees, we summarise the MP results and find how many runs yielded the correct tree
 ```
 cat *PAUP.tre > 100sites.PAUP_trees.txt
 iqtree -rf guide.tre 100sites.PAUP_trees.txt
@@ -87,8 +96,9 @@ grep " 0" 100sites.PAUP_trees.txt.rfdist | wc -l
 ```
 
 **Repeat the procedure for 1000 and 10000 sites**
-**Simulate sequences with JC+G but this time infer the relationships only with raxml-ng under JC and JC+G**
+**Simulate sequences with JC+G but this time infer the relationships only with raxml-ng under the JC and JC+G models**
 
+**Keep track of the results for each analysis to discuss them in the end.**
 
 ## Partitioned Analysis
 
