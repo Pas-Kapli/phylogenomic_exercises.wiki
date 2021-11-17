@@ -99,11 +99,10 @@ iqtree -rf guide.tre 100sites.PAUP_trees.txt
 rm 100sites.?? 100sites.??.PAUP.tre 100sites.??.nexus 100sites.??_log.txt
 grep " 0" 100sites.PAUP_trees.txt.rfdist | wc -l
 ```
-
-**Repeat the procedure for 1000 and 10000 sites**
-**Simulate sequences with JC+G but this time infer the relationships only with raxml-ng under the JC and JC+G models**
-
-**Keep track of the results for each analysis to discuss them in the end.**
+### Next steps
+1. Repeat the procedure for 1000 and 10000 sites
+2. Simulate sequences with JC+G but this time infer the relationships only with raxml-ng under the JC and JC+G models
+3. Keep track of the results for each analysis to discuss them in the end.
 
 ## Partitioned Analysis
 
