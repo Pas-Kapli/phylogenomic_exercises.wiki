@@ -16,7 +16,7 @@ cd phylogenetic_exercises
 mkdir JC JC+G Partitioned_Analysis
 ```
 
-#### Enter the "JC" folder and dowloand the following files:
+#### Enter the "JC" folder and download the following files:
 ```
 cd JC 
 wget MCbase.dat
@@ -64,14 +64,19 @@ For each of the 100 alignments, we will run an ML analysis with [raxml-ng](https
 for i in 100sites.*; do raxml-ng --msa $i --model JC --threads 1; done
 ```
 
-Summarise the Maximum Likelihood results:
-We the following commands we 1) collect all the ML trees in a single file ("100sites_best_trees.txt"), 2) delete all the raxml output files (we will make many more later and deleting them will help us keep the directory tidy), next 3) we will compare each of the ML trees to the true tree used in the simulations ("guide.tre"). The comparison will be done by means of the (Robinson-Foulds)[https://en.wikipedia.org/wiki/Robinson%E2%80%93Foulds_metric] (RF) distance. We will use [iqtree](http://www.iqtree.org/) to calculate the RF values; if two trees are identical the RF distance will be 0. Finally, 4) We will count in the output file from the previous step (ending in *rfdist) the number of times the RF distance was 0. This is equal to the number of ML trees that are identical to the true tree.
+**Summarise the Maximum Likelihood results with the following commands:**
+
 ```
 cat 100sites.*.raxml.bestTree > 100sites_best_trees.txt
 rm *.raxml.*
 iqtree -rf guide.tre 100sites_best_trees.txt
 grep " 0" 100sites_best_trees.txt.rfdist | wc -l
 ```
+The commands perform the following tasks:
+1. collect all the ML trees in a single file ("100sites_best_trees.txt")
+2. delete all the raxml output files (we will make many more later and deleting them will help us keep the directory tidy)
+3. we will compare each of the ML trees to the true tree used in the simulations ("guide.tre"). The comparison will be done by means of the [Robinson-Foulds](https://en.wikipedia.org/wiki/Robinson%E2%80%93Foulds_metric) (RF) distance. We will use [iqtree](http://www.iqtree.org/) to calculate the RF values; if two trees are identical the RF distance will be 0.
+4. Count in the output file from the previous step (ending in *rfdist) the number of times the RF distance was 0. This is equal to the number of ML trees that are identical to the true tree.
 
 #### Maximum Parsimony:
 For each of the alignments, we will also run a Maximum Parsimony analysis. First, we need to convert the phylip formated alignments from before to nexus and add the "paup block" at the end of the alignment (i.e., the commands that instruct the program PAUP how to do the maximum parsimony analysis). For the conversion, we will use the "convert_phy_nex.sh" script that we downloaded at the beginning. 
