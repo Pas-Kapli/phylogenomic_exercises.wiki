@@ -1,9 +1,11 @@
 ## Phylogenetic inference exercise
 
 In this tutorial, we will use simulated data to observe the impact of model specification in phylogenetic inference. 
-For the simulations, we will use a four-taxon phylogeny that is vulnerable to long-branch attraction artefacts. In phylogenetic inference, we will use the maximum parsimony and maximum likelihood (ML) approaches under the correct and misspecified substitution models.
+For the simulations, we will use a four-taxon phylogeny that is vulnerable to long-branch attraction artefacts. For the phylogenetic inference, we will use the maximum parsimony (MP) that does not account for rate heterogeneity across taxa and maximum likelihood (ML) that does. For ML we will try both the correct and some misspecified substitution models and try to interpret the results. We will also use different data sizes to identify in which cases the model and method choice results in systematic errors.
 
-Tree that we will use for the simulations
+Tree that we will use for the simulations "LBA_tree.png"
+
+
 
 Simulations conditions:
 
@@ -25,7 +27,7 @@ wget guide.tre
 ```
 
 #### Simulations under the JC
-We will first simulate alignments of 100sites for four taxa under the simplest possible model, Jukes-Cantor (JC). The JC model assumes the same frequencies for all nucleotides and the same exchangeability rates across all nucleotides. 
+We will first simulate alignments of 100 sites for four taxa under the simplest possible model, Jukes-Cantor (JC). The JC model assumes the same frequencies for all nucleotides and the same exchangeability rates across all nucleotides. 
 
 We will simulate with "evolver", a software available with the [PAML](http://abacus.gene.ucl.ac.uk/software/paml.html) suite. Evolver requires a control file for the simulations, that contains the guide tree and the model parameters for the simulations. The control file is called "MCbase.dat" (already downloaded above) and it includes the following commands:
 ```
@@ -39,10 +41,11 @@ We will simulate with "evolver", a software available with the [PAML](http://aba
 0 0              * <alpha> <#categories for discrete gamma>
 ```
 
-To run the simulations we just execute the following command:
+To perform the simulations we just execute the following command:
 ```
 evolver 5 MCbase.dat
 ```
+The option 5 tells revolver to "Simulate nucleotide data sets"
 
 #### Split the output into 100 alignment files:
 Evolver outputs a single file that contains all the simulated alignments, in this case 100 alignments. The output file is called "mc.paml". With the following two commands we first remove the blank lines from the file and then we split the file in 100 files, each containing one of the 100 alignments.
@@ -79,7 +82,7 @@ The commands perform the following tasks:
 4. Count in the output file from the previous step (ending in *rfdist) the number of times the RF distance was 0. This is equal to the number of ML trees that are identical to the true tree.
 
 #### Maximum Parsimony:
-For each of the alignments, we will also run a Maximum Parsimony analysis. First, we need to convert the phylip formated alignments from before to nexus and add the "paup block" at the end of the alignment (i.e., the commands that instruct the program PAUP how to do the maximum parsimony analysis). For the conversion, we will use the "convert_phy_nex.sh" script that we downloaded at the beginning. 
+For each of the alignments, we will also run a Maximum Parsimony analysis. First, we need to convert the phylip formatted alignments from before to nexus and add the "paup block" at the end of the alignment (i.e., the commands that instruct the program PAUP how to do the maximum parsimony analysis). For the conversion, we will use the "convert_phy_nex.sh" script that we downloaded at the beginning. 
 
 ```
 for i in 100sites.*; do ./convert_phy_nex.sh 100 $i > $i.nexus; done
@@ -92,6 +95,20 @@ Check one of the nexus formatted alignments with `less`:
 less 100sites.aa.nexus
 ```
 
+The PAUP block:
+```
+log start replace=yes file=log.txt;
+set criterion=parsimony;
+hsearch addseq=random nreps=1000 swap=tbr hold=1;
+savetrees file=PAUP.tre format=newick brlens=yes;
+log stop;
+```
+PAUP commands explanations: 
+1. Start logging the progress of the analysis in a file called "log.txt", if that exists overwrite it. 
+2. We select the optimality criterion to be Maximum Parsimony.
+3. We search we define how the heuristic search will be done.
+4. Finally, we save the MP tree in a file called "PAUP.tre"
+
 Similar to what we did before with the ML trees, we summarise the MP results and find how many runs yielded the correct tree
 ```
 cat *PAUP.tre > 100sites.PAUP_trees.txt
@@ -99,27 +116,35 @@ iqtree -rf guide.tre 100sites.PAUP_trees.txt
 rm 100sites.?? 100sites.??.PAUP.tre 100sites.??.nexus 100sites.??_log.txt
 grep " 0" 100sites.PAUP_trees.txt.rfdist | wc -l
 ```
+
 ### Next steps
-1. Repeat the procedure for 1000 and 10000 sites
-2. Simulate sequences with JC+G but this time infer the relationships only with raxml-ng under the JC and JC+G models
-3. Keep track of the results for each analysis to discuss them in the end.
+**1. Repeat the procedure for 1000 and 10000 sites**
+
+In the MCbase.dat file change `4 100 100` to `4 1000 100` and `4 10000 100` correspondingly
+
+**2. Simulate sequences with JC+G but this time infer the relationships only with raxml-ng under the JC and JC+G models**
+
+In the MCbase.dat file change the last "0 0" to "2 4" to assume a gamma of shape 2 and four discrete rates in the simulations. To use the "JC+G" model in raxml use model=JC+G
+
+**3. Keep track of the results for each analysis to discuss them in the end.**
+
 
 ## Partitioned Analysis
 
-For this part of the exercise we will use a set of alignments that were simulated under a codon model. The true tree used in the simulations is shown below.
+For this part of the exercise, we will use a set of alignments that were simulated under a codon model. The true tree used in the simulations is shown below (the branch lengths are given in number of substitutions per codon!).
 
-TREE 
+TREE LBA_tree2.png
 
 We will analyse the data at the nucleotide level under different conditions regarding the clustering of sites into partitions. We want to identify which approach is the most accurate and interpret why is that. 
 
 Go to the "Partitioned_Analysis" folder and download some files as shown below
 ```
 cd Partitioned_Analysis
-wget guide2.tree
-wget part123_2000.txt
-wget simulated alignments
-tar -xvzf simulated_alignments
-mv simulated_alignments/* .
+wget https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/phylogenies/guide.tre
+wget https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/phylogenies/part123_2000.txt
+wget wget https://github.com/Pas-Kapli/assets/blob/master/physalia_material/phylogenies/codon_sims.tar.gz?raw=true
+mv codon_sims.tar.gz\?raw\=true codon_sims.tar.gz
+tar -xvzf codon_sims.tar.gz
 ```
 
 Run raxml-ng for the entire alignment as a single partition and summarise results
