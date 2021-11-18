@@ -5,10 +5,9 @@ For the simulations, we will use a four-taxon phylogeny that is vulnerable to lo
 
 Tree that we will use for the simulations "LBA_tree.png"
 
-
-
-Simulations conditions:
-
+<br/><br/>
+<img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/phylogenies/LBA_tree.png" class="centerImage" alt="drawing" width="300"/>
+<br/>
 
 #### Create the  folder system:
 
@@ -21,9 +20,9 @@ mkdir JC JC+G Partitioned_Analysis
 #### Enter the "JC" folder and download the following files:
 ```
 cd JC 
-wget MCbase.dat
-wget convert_phy_nex.sh
-wget guide.tre
+wget https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/phylogenies/MCbase.dat
+wget https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/phylogenies/convert_phy_nex.sh
+wget https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/phylogenies/guide.tre
 ```
 
 #### Simulations under the JC
@@ -133,14 +132,16 @@ In the MCbase.dat file change the last "0 0" to "2 4" to assume a gamma of shape
 
 For this part of the exercise, we will use a set of alignments that were simulated under a codon model. The true tree used in the simulations is shown below (the branch lengths are given in number of substitutions per codon!).
 
-TREE LBA_tree2.png
+<br/><br/>
+<img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/phylogenies/LBA_tree2.png" class="centerImage" alt="drawing" width="300"/>
+<br/>
 
 We will analyse the data at the nucleotide level under different conditions regarding the clustering of sites into partitions. We want to identify which approach is the most accurate and interpret why is that. 
 
 Go to the "Partitioned_Analysis" folder and download some files as shown below
 ```
 cd Partitioned_Analysis
-wget https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/phylogenies/guide.tre
+wget https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/phylogenies/guide2.tre
 wget https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/phylogenies/part123_2000.txt
 wget wget https://github.com/Pas-Kapli/assets/blob/master/physalia_material/phylogenies/codon_sims.tar.gz?raw=true
 mv codon_sims.tar.gz\?raw\=true codon_sims.tar.gz
@@ -155,7 +156,6 @@ rm *.raxml.*
 iqtree -rf guide2.tree Best_trees_single_partition_GTRG.txt
 grep " 0" Best_trees_single_partition_GTRG.txt.rfdist | wc -l
 ```
-***17***
 
 Run raxml-ng for the partitioned alignment per codon position with "linked" branch lengths across the three partitions
 ```
@@ -165,7 +165,6 @@ rm *.raxml.*
 iqtree -rf guide2.tree Best_trees_3partitions_linked.txt
 grep " 0" Best_trees_3partitions_linked.txt.rfdist | wc -l
 ```
-***??***
 
 Run raxml-ng for the partitioned alignment per codon position with "scaled" branch lengths across the three partitions
 ```
@@ -175,8 +174,6 @@ rm *.raxml.*
 iqtree -rf guide2.tree Best_trees_3partitions_scaled.txt
 grep " 0" Best_trees_3partitions_scaled.txt.rfdist | wc -l
 ```
-
-
 
 Which of the three runs was more accurate? Any idea why?
 In which situations would you expect the "unlinked" branch lengths to be a good option?
