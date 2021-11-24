@@ -23,3 +23,16 @@
 > [AlignStat](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Multiple---Sequence-alignment#alignstat)
 
 > [Alignment filtering](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Multiple---Sequence-alignment#alignment-filtering)
+
+(Phylogenetic Inference)[https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Phylogenetic-Inference]
+> [Introduction](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Phylogenetic-Inference#phylogenetic-inference-exercise)
+
+> [Simulations under the JC](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Phylogenetic-Inference#simulations-under-the-jc)
+
+> [Maximum Likelihood inference](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Phylogenetic-Inference#run-maximum-likelihood-phylogenetic-inference)
+
+> [Maximum Parsimony](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Phylogenetic-Inference#maximum-parsimony)
+
+> [Repeat steps](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Phylogenetic-Inference#next-steps)
+
+> [Partitioned Analysis](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Phylogenetic-Inference#partitioned-analysis)
