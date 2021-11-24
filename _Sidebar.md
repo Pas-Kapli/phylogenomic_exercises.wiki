@@ -24,7 +24,7 @@
 
 > [Alignment filtering](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Multiple---Sequence-alignment#alignment-filtering)
 
-(Phylogenetic Inference)[https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Phylogenetic-Inference]
+[Phylogenetic Inference](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Phylogenetic-Inference)
 > [Introduction](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Phylogenetic-Inference#phylogenetic-inference-exercise)
 
 > [Simulations under the JC](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Phylogenetic-Inference#simulations-under-the-jc)
