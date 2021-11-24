@@ -235,6 +235,7 @@ At this point, we have identified orthogroups, we have selected a subset after s
 
 An overview of the results suggests that using the set of slower evolving taxa yields better results
 
+# Interpretation of Results
 
 ### 1. Several statistics suggest that orthogroups identifies with "Longs" are more split compared to "Shorts"
 ```
