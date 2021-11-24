@@ -1,0 +1,8 @@
+## [Orthology Prediction](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Orthology-Prediction)
+### [Terminology](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Orthology-Prediction)
+### [Orthofinder](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Orthology-Prediction#orthofinder) 
+### [Goal - Datasets](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Orthology-Prediction)
+### [Running Orthofinder](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Orthology-Prediction#running-orthofinder-for-phylogenetic-inference)
+### [Orthofinder output](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Orthology-Prediction#orthofinder-output)
+### [Post-Orthofinder analyses](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Orthology-Prediction#select-orthogroups-under-specific-criteria)
+### [Interpretation of Results](https://github.com/Pas-Kapli/phylogenomic_exercises/wiki/Orthology-Prediction#interpretation-of-results)
