@@ -105,7 +105,7 @@ log stop;
 PAUP commands explanations: 
 1. Start logging the progress of the analysis in a file called "log.txt", if that exists overwrite it. 
 2. We select the optimality criterion to be Maximum Parsimony.
-3. We search we define how the heuristic search will be done.
+3. We define how the heuristic search will be done.
 4. Finally, we save the MP tree in a file called "PAUP.tre"
 
 Similar to what we did before with the ML trees, we summarise the MP results and find how many runs yielded the correct tree
@@ -121,12 +121,18 @@ grep " 0" 100sites.PAUP_trees.txt.rfdist | wc -l
 
 In the MCbase.dat file change `4 100 100` to `4 1000 100` and `4 10000 100` correspondingly
 
-**2. Simulate sequences with JC+G but this time infer the relationships only with raxml-ng under the JC and JC+G models**
+**2. Simulate sequences with `JC+G` but this time infer the relationships ONLY with raxml-ng under the JC and JC+G models**
 
 In the MCbase.dat file change the last "0 0" to "2 4" to assume a gamma of shape 2 and four discrete rates in the simulations. To use the "JC+G" model in raxml use model=JC+G
 
 **3. Keep track of the results for each analysis to discuss them in the end.**
 
+**4. Perform a bootstrap analysis for one of the 1000 long alignments simulated under the JC+G. Perform the bootstrap under the `JC` and the `JC+G` models**
+
+```
+raxml-ng --bootstrap --msa 10000sites.aa --model JC --prefix bootstrap_JC --seed 123 --threads 2 --bs-trees 100
+raxml-ng --bootstrap --msa 10000sites.aa --model JC+G --prefix bootstrap_JC --seed 123 --threads 2 --bs-trees 100
+```
 
 ## Partitioned Analysis
 
