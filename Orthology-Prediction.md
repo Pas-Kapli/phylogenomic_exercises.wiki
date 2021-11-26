@@ -164,7 +164,7 @@ tar -xvzf scripts.tar.gz
 rm scripts.tar.gz
 ```
 
-we can use the ```OGFilter.py```, to select a broader range of orthogroups given a threshold on i) the maximum number of copies per orthogroup, and ii) the minimum percentage of species per orthogroup. The script parses the Orthogroups.GeneCount.tsv file in the "Orthogroups" folder and identifies the orthogroups that pass our selection criteria, e.g.:
+we can use the ```OGFilter.py```, to select a broader range of orthogroups given a threshold on i) the maximum number of copies per orthogroup per species, and ii) the minimum percentage of species per orthogroup. The script parses the Orthogroups.GeneCount.tsv file in the "Orthogroups" folder and identifies the orthogroups that pass our selection criteria, e.g.:
 
 ```
 cd LONG_BRANCHES
@@ -178,7 +178,7 @@ In this case, the selected orthogroups will have up to two copies for 90% of the
 ## Remove paralogs for selected orthogroups
 If we have allowed multiple copies per gene (i.e., ```-max_dupl``` > 1)  we run the risk of including out-paralogs in our dataset. 
 
-To identify and remove paralog sequences, we first need to infer gene-trees. Subsequently, using the ```Paraphylter.py``` script available [here](https://github.com/pnatsi/ParaFilter) and the gene trees we can identify and prune the paralogs. When Paraphylter encounters in-paralogs it will keep one of the copies (the one that corresponds to the shortest branch length). In case it identifies out-paralogs it will remove them all from the particular orthogroup. The two situations are shown in the figure below:
+To identify and remove paralog sequences, we first need to infer gene-trees. Subsequently, using the ```Paraphylter.py``` (downloaded above but also available [here](https://github.com/pnatsi/ParaFilter)) we can identify and prune the paralogs on each of the gene trees. When Paraphylter encounters in-paralogs it will keep one of the copies (the one that corresponds to the shortest branch length). In case it identifies out-paralogs it will remove them all from the particular orthogroup. The two situations are shown in the figure below:
 
 <br/><br/>
 <img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/figures/paraphilter.png" class="centerImage" alt="drawing" width="500"/>
@@ -194,7 +194,7 @@ for i in *fa; do mafft $i > ${i}.aln; done
 ```
 for i in *aln; do iqtree -s $i -m LG+G; done
 ```
-This step takes too long so after verifying that it works, kill it with ```Ctl+C```. Withing the "output_0.9_2" folder download the data as follows:
+This step takes too long so after verifying that it works, kill it with ```Ctl+C```. Within the "output_0.9_2" folder download the data as follows:
 ```
 wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/long_gene_trees.tar.gz?raw=true > long_gene_trees.tar.gz
 ```
