@@ -51,7 +51,7 @@ prank +F -d=PF00516_sequences.fasta -o=PF00516_sequences_prank.fasta
 ```
 *Prank is different compared other aligners in how it deals with ties. When alternative alignment decisions yield the same score, prank will resolve the tie randomly. In other words if you re-run Prank you might get a different alignment depending on whether the alignment includes ties or not. The other software seen here will always resolve the tie in a specific way. Therefore, every time muscle/mafft or clustal is ran under the same options it will return the exact same alignment. 
 
-**Try with other settings for each aligner (different number of refinements).**
+**Try re-running the alignments with the same or different settings (different number of refinements, gap penalties).**
 
 ## Visualise each of the alignments with aliview. From your terminal:
 ```
@@ -75,7 +75,7 @@ Load two of the selected alignments and click on the "Stack category proportions
 <img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/alignment/alignstat_web.png" class="centerImage" alt="drawing" width="500"/>
 <br/>
 
-AlignStat prints an overall score which is the sum of the match characters across alignments (as a proportion of characters that are not conserved gaps)
+AlignStat prints an overall score which is the sum of the matched alignment sites across alignments.
 
 <br/><br/>
 <img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/alignment/match_summary.png" class="centerImage" alt="drawing" width="700"/>
@@ -87,7 +87,7 @@ Which alignments seems the most similar?
 
 In phylogenetics, we are interested in accurately reconstructing orthologous sequences and often aim to avoid misaligned areas that might assume false site homology that might affect phylogenetic inference. A common strategy is to filter ambiguously aligned regions. Filtering can be based on ad hoc criteria regarding alignment quality such as gappyness and sequence similarity or by retaining only the alignment positions that are robust to changes in alignment parameters. Reports on the impact of alignment trimming on the quality of downstream phylogenetic analysis vary, and hence trimming should be used cautiously.
 
-A trimming approach that has proven to be the least consequential is the removal of sites that are represented by a small portion of the taxa involved in the alignment. This usually corresponds to the most gappy regions of the alignment.
+A trimming approach that has proven to be the least consequential is the removal of sites that are represented by a small portion of the taxa involved in the alignment. This usually corresponds to the most gappy regions of the alignment and consequently the hardest to align.
 
 filter out the sited with less than 20% occupancy
 ```
