@@ -300,8 +300,4 @@ PORI	5708*	5770*	6521*	4681*	5879*
 ```
 
 
-### 4. Under the same relaxing criteria, there are more orthologroups for the "Shorts" (393) compared to the "Longs" (249)
-
-## What is the source of the difference?
-
-In general, it is hard to pinpoint the source of the difference and particularly because it is not a single one. But we can make some hypotheses. 
+### 4. Under the same relaxing criteria in the post orthofinder analysis, we get more strict orthogroups for the "Shorts" (393) compared to the "Longs" (249)
