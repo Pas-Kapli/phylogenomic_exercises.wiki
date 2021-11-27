@@ -26,6 +26,8 @@ To download the dataset:
 mkdir msa_exercises
 cd msa_exercises
 wget https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/alignment/PF00516_sequences.fasta
+ls
+PF00516_sequences.fasta
 ```
 
 ## Alignment with different software
@@ -54,12 +56,17 @@ prank +F -d=PF00516_sequences.fasta -o=PF00516_sequences_prank.fasta
 **Try re-running the alignments with the same or different settings (different number of refinements, gap penalties).**
 
 ## Visualise each of the alignments with aliview. From your terminal:
+Create a folder in your own computer called "alignment_results" and transfer the alignments from the server to your computer using _filezilla_ if you are in windows or `scp` if you are in UNIX
+
 ```
+mkdir alignment_results
+cd alignments_results
+scp -i lcwgs.pem ubuntu@XX.XX.XXX.XXX:~/msa_exercises/* .
 aliview PF00516_sequences_muscle.fasta
 etc.
 ```
 
-**Q1: Are there obvious discrepancies among any of the alignments?**
+**Q1: Are there broad differences among any sets of alignments?**
 
 **Q2: Could they be interpreted differently in terms of molecular evolution?**
 
