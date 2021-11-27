@@ -9,6 +9,16 @@ Tree that we will use for the simulations "LBA_tree.png"
 <img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/phylogenies/LBA_tree.png" class="centerImage" alt="drawing" width="300"/>
 <br/>
 
+Ultimately we want to fill in the following table:
+
+<br/><br/>
+<img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/phylogenies/table1.png" class="centerImage" alt="drawing" width="300"/>
+<br/>
+
+For data simulated under the JC model, how many were were correct when inferred with Maximum Likelihood (ML) under the correct model (JC) and when inferred with Maximum Parsimony (MP). 
+For data simulated under the JC+G model, how many were were correct when inferred with Maximum Likelihood (ML) under the correct model (JC+G) and when inferred with wrong model (JC). 
+
+
 #### Create the  folder system:
 
 ```
@@ -23,6 +33,7 @@ cd JC
 wget https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/phylogenies/MCbase.dat
 wget https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/phylogenies/convert_phy_nex.sh
 wget https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/phylogenies/guide.tre
+chmod +x convert_phy_nex.sh
 ```
 
 #### Simulations under the JC
@@ -52,12 +63,15 @@ Evolver outputs a single file that contains all the simulated alignments, in thi
 ```
 sed -i '/^$/d' mc.paml
 split -n 100 mc.paml 100sites.
+ls 
+100sites.aa 100sites.ab 100sites.ac ...
 ```
 
-Check one of the alignment files with the less command (scroll up and down with "PgUp" and "PgDn"):
+print one of the alignments in the screen with `cat`:
 ```
-less 100sites.aa
+cat 100sites.aa
 ```
+The alignments are in phylip format, ie., in the first line we see the number of sequences (4) and the alignment length (100). Followed by a single line per species name and corresponding sequence. 
 
 #### Run Maximum Likelihood phylogenetic inference
 
@@ -70,10 +84,16 @@ for i in 100sites.*; do raxml-ng --msa $i --model JC --threads 1; done
 
 ```
 cat 100sites.*.raxml.bestTree > 100sites_best_trees.txt
-rm *.raxml.*
 iqtree -rf guide.tre 100sites_best_trees.txt
 grep " 0" 100sites_best_trees.txt.rfdist | wc -l
 ```
+
+if you got a result go ahead and delete the raxml files:
+```
+rm *.raxml.*
+```
+
+
 The commands perform the following tasks:
 1. collect all the ML trees in a single file ("100sites_best_trees.txt")
 2. delete all the raxml output files (we will make many more later and deleting them will help us keep the directory tidy)
@@ -84,8 +104,8 @@ The commands perform the following tasks:
 For each of the alignments, we will also run a Maximum Parsimony analysis. First, we need to convert the phylip formatted alignments from before to nexus and add the "paup block" at the end of the alignment (i.e., the commands that instruct the program PAUP how to do the maximum parsimony analysis). For the conversion, we will use the "convert_phy_nex.sh" script that we downloaded at the beginning. 
 
 ```
-for i in 100sites.*; do ./convert_phy_nex.sh 100 $i > $i.nexus; done
-for i in 100sites.*; do paup4a166_ubuntu64 100sites.aa.nexus; done
+for i in 100sites.??; do ./convert_phy_nex.sh 100 $i > $i.nexus; done
+for i in 100sites.??.nexus; do paup4a166_ubuntu64 $i; done
 ```
 
 Check one of the nexus formatted alignments with `less`:
@@ -99,7 +119,7 @@ The PAUP block:
 log start replace=yes file=log.txt;
 set criterion=parsimony;
 hsearch addseq=random nreps=1000 swap=tbr hold=1;
-savetrees file=PAUP.tre format=newick brlens=yes;
+savetrees file=PAUP.tre format=newick brlens=no;
 log stop;
 ```
 PAUP commands explanations: 
@@ -112,27 +132,46 @@ Similar to what we did before with the ML trees, we summarise the MP results and
 ```
 cat *PAUP.tre > 100sites.PAUP_trees.txt
 iqtree -rf guide.tre 100sites.PAUP_trees.txt
-rm 100sites.?? 100sites.??.PAUP.tre 100sites.??.nexus 100sites.??_log.txt
 grep " 0" 100sites.PAUP_trees.txt.rfdist | wc -l
 ```
 
+if you got a result go ahead and delete the files:
+```
+rm 100*
+```
+
+
 ### Next steps
-**1. Repeat the procedure for 1000 and 10000 sites**
+**1. Repeat the procedure for 1000 and 5000 sites**
 
-In the MCbase.dat file change `4 100 100` to `4 1000 100` and `4 10000 100` correspondingly
+In the MCbase.dat file change `4 100 100` to `4 1000 100` and `4 10000 100` correspondingly (use a text editor or the following commands):
+```
+sed -i "s/4 100 100/4 1000 100/g" MCbase.dat
+sed -i "s/4 1000 100/4 10000 100/g" MCbase.dat
+```
 
-**2. Simulate sequences with `JC+G` but this time infer the relationships ONLY with raxml-ng under the JC and JC+G models**
+**2. Simulate sequences in a similar way (100 1000 10000 sites) with `JC+G` but this time infer the relationships ONLY with raxml-ng under the JC and JC+G models**
+```
+cd ../JC+G
+cp ../JC/convert_phy_nex.sh .
+cp ../JC/MCbase.dat .
+cp ../JC/guide.tre .
+```
 
 In the MCbase.dat file change the last "0 0" to "2 4" to assume a gamma of shape 2 and four discrete rates in the simulations. To use the "JC+G" model in raxml use model=JC+G
+```
+sed -i "s/^0 0/2 4/g" MCbase.dat
+```
 
-**3. Keep track of the results for each analysis to discuss them in the end.**
-
-**4. Perform a bootstrap analysis for one of the 1000 long alignments simulated under the JC+G. Perform the bootstrap under the `JC` and the `JC+G` models**
+**3. Perform a bootstrap analysis for one of the 1000 long alignments simulated under the JC+G. Perform the bootstrap under the `JC` and the `JC+G` models**
 
 ```
-raxml-ng --bootstrap --msa 10000sites.aa --model JC --prefix bootstrap_JC --seed 123 --threads 2 --bs-trees 100
-raxml-ng --bootstrap --msa 10000sites.aa --model JC+G --prefix bootstrap_JC --seed 123 --threads 2 --bs-trees 100
+raxml-ng --all --msa 10000sites.aa --model JC --prefix bootstrap_JC --seed 123 --threads 2 --bs-trees 100
+raxml-ng --all --msa 10000sites.aa --model JC+G --prefix bootstrap_JC+G --seed 666 --threads 2 --bs-trees 100
 ```
+
+
+**4. Keep track of the results for each analysis to discuss them in the end.**
 
 ## Partitioned Analysis
 
@@ -149,7 +188,7 @@ Go to the "Partitioned_Analysis" folder and download some files as shown below
 cd Partitioned_Analysis
 wget https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/phylogenies/guide2.tre
 wget https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/phylogenies/part123_2000.txt
-wget wget https://github.com/Pas-Kapli/assets/blob/master/physalia_material/phylogenies/codon_sims.tar.gz?raw=true
+wget https://github.com/Pas-Kapli/assets/blob/master/physalia_material/phylogenies/codon_sims.tar.gz?raw=true
 mv codon_sims.tar.gz\?raw\=true codon_sims.tar.gz
 tar -xvzf codon_sims.tar.gz
 ```
