@@ -70,15 +70,17 @@ mkdir SHORT_BRANCHES
 ```
 Download in each folder the equivalent dataset
 ```
-cd LONG_BRANCHES
+cd SHORT_BRANCHES
+wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/short_samples.tar.gz?raw=true > short_samples.tar.gz
+tar -xvzf short_samples.tar.gz
+rm short_samples.tar.gz
+
+cd ../LONG_BRANCHES
 wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/long_samples.tar.gz?raw=true > long_samples.tar.gz
 tar -xvzf long_samples.tar.gz
 rm long_samples.tar.gz
 
-cd ../SHORT_BRANCHES
-wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/short_samples.tar.gz?raw=true > short_samples.tar.gz
-tar -xvzf short_samples.tar.gz
-rm short_samples.tar.gz
+cd ../
 ```
 
 For the remaining tutorial, we will do the analyses only for the "Long Branches" dataset, but the same steps apply for the other dataset.
@@ -95,34 +97,31 @@ OrthoFinder/orthofinder -t 1 -og -f LONG_BRANCHES
 ```
 *A detailed description of all Orthofinder options can be found [here](https://github.com/davidemms/OrthoFinder#what-orthofinder-provides)*
 
-With a single thread, the analysis runs too slow (~2h), so after you execute it and verify it runs successfully you can stop it, delete the output folder and download the results. The commands for these are:
+**With a single thread, the analysis runs too slow (~2h), so after you execute it and verify it runs successfully you can stop it.** Within the "LONG_BRANCHES" folder orthofinder built a new folder called  "OrthoFinder" and within that another with the Results "Results_DATE" (DATE will be the same as the date you ran the analysis). We will go into the "OrthoFinder" folder and delete the Results folder we just made. We will then download a complete set of pre-calculated results for the same data. 
 
+The commands for these are:
 ```
 cd LONG_BRANCHES
-rm -r Orthofinder
+cd Orthofinder
+rm -r Results_*
 wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/long_Results_Oct24.tar.gz?raw=true > long_Results_Oct24.tar.gz
 tar -xvzf long_Results_Oct24.tar.gz
 rm long_Results_Oct24.tar.gz
+cd Results_Oct24
 ```
 for the results of the short-branches dataset replace the HTTP link with this one: https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/short_Results_Oct24.tar.gz?raw=true
 
 # Orthofinder output
-By the end of the run, several things will have been printed on the screen. 
+In a complete run, several things will have been printed on the screen but all of it is stored in output files in the "Results*" folder. 
 
-<br/>
-<img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/figures/screen_output.png" class="centerImage" alt="drawing" width="1000"/>
-<br/>
-
-An important piece of information that helps us evaluate the efficiency of the analysis is shown in the red box. This informs us that > 80% of the sequences we provided were assigned to orthogroups, which is very good, particularly considering how divergent the involved species are. 
-
-Within the "LONG_BRANCHES" folder there will be a new folder called "Orthofinder" and within that another with the Results "Results_DATE" (DATE will be the same as the date you ran the analysis). If we list the contents of the results folder, with `ls`, we will see the following:
+If we list the contents of the "Results*" folder, with `ls`, we will see the following:
 
 ```
 Citation.txt  Comparative_Genomics_Statistics  Log.txt  Orthogroups  Orthogroup_Sequences  Single_Copy_Orthologue_Sequences  WorkingDirectory
 ```
-*! A nice feature of the program is that if you rerun the analysis it will not overwrite the results it will create a new folder "Results" folder within "Orthofinder"*
+*! A nice feature of the program is that if you re-run the analysis it will not overwrite the results it will create a new folder "Results" folder within "Orthofinder"*
 
-* The **Log.txt** file has information for the run
+* The **Log.txt** file has information for the run (print in the screen with `cat Log.txt`)
 ```
 2021-10-24 18:05:33 : Started OrthoFinder version 2.5.4
 Command Line: TOOLS/OrthoFinder/orthofinder.py -t 20 -og -f LONG_BRANCHES/
@@ -140,12 +139,73 @@ Species used:
 FN_Orthogroups: /d/home3/kaplipa/Paschalis_AA/LONG_BRANCHES/OrthoFinder/Results_Oct24/WorkingDirectory/clusters_OrthoFinder_I1.5.txt_id_pairs.txt
 2021-10-24 18:39:40 : OrthoFinder run completed
 ```
-* The **"WorkingDirectory"** is not important it contains files created during the run
-* The **Comparative_Genomics_Statistics** folder there are three tab delimited files (tsv files): "Orthogroups_SpeciesOverlaps.tsv", "Statistics_Overall.tsv" and "Statistics_PerSpecies.tsv"
 
-<br/>
-<img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/figures/screen_output2.png" class="centerImage" alt="drawing" width="1000"/>
-<br/>
+* The **"WorkingDirectory"** is not important it contains files created during the run and you can in most cases ignore it.
+* The **Comparative_Genomics_Statistics** folder there are three tab delimited files (tsv files): 
+```
+ls Comparative_Genomics_Statistics
+Orthogroups_SpeciesOverlaps.tsv  Statistics_Overall.tsv  Statistics_PerSpecies.tsv
+```
+The *Statistics_Overall.tsv* file contains a great number of intuitively understood statistics. An important piece of information that helps us evaluate the efficiency of the analysis is the "Percentage of genes in orthogroups" This informs us that > 90% of the sequences we provided were assigned to orthogroups, which is very good, particularly considering how divergent the involved species are. 
+
+Another interesting piece of information is in the last block that shows the frequency of orthogroup size per species number. If orthogroups of single species are two many we might want to consider improving our species sampling.  
+```
+Number of species	6
+Number of genes	310853
+Number of genes in orthogroups	283991
+Number of unassigned genes	26862
+Percentage of genes in orthogroups	91.4
+Percentage of unassigned genes	8.6
+Number of orthogroups	39233
+Number of species-specific orthogroups	27933
+Number of genes in species-specific orthogroups	141417
+Percentage of genes in species-specific orthogroups	45.5
+Mean orthogroup size	7.2
+Median orthogroup size	4.0
+G50 (assigned genes)	12   #COMMENT: Number of genes in orthogroup such that 50% of genes are in that size orthogroups or larger
+G50 (all genes)	11
+O50 (assigned genes)	6173 #COMMENT: The smallest number of orthogroups such that 50% of genes are in orthogroups of that size or larger
+O50 (all genes)	7358
+Number of orthogroups with all species present	2741
+Number of single-copy orthogroups	14
+Date	2021-10-24
+Orthogroups file	Orthogroups.tsv
+Unassigned genes file	Orthogroups_UnassignedGenes.tsv
+Per-species statistics	Statistics_PerSpecies.tsv
+Overall statistics	Statistics_Overall.tsv
+Orthogroups shared between species	Orthogroups_SpeciesOverlaps.tsv
+
+Average number of genes per-species in orthogroup	Number of orthogroups	Percentage of orthogroups	Number of genes	Percentage of genes
+<1	24364	62.1	70717	24.9
+'1	8290	21.1	66406	23.4
+'2	3296	8.4	46373	16.3
+'3	1472	3.8	29604	10.4
+'4	685	1.7	17881	6.3
+'5	392	1.0	12663	4.5
+'6	220	0.6	8434	3.0
+'7	158	0.4	7004	2.5
+'8	99	0.3	4997	1.8
+'9	57	0.1	3196	1.1
+'10	46	0.1	2884	1.0
+11-15	111	0.3	8440	3.0
+16-20	30	0.1	3267	1.2
+21-50	13	0.0	2125	0.7
+51-100	0	0.0	0	0.0
+101-150	0	0.0	0	0.0
+151-200	0	0.0	0	0.0
+201-500	0	0.0	0	0.0
+501-1000	0	0.0	0	0.0
+'1001+	0	0.0	0	0.0
+
+Number of species in orthogroup	Number of orthogroups
+1	27933
+2	3563
+3	1652
+4	1393
+5	1951
+6	2741
+```
+[comment]: <> ( I had the same in a figure before https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/figures/screen_output2.png)
 
 * The **Single_Copy_Orthologue_Sequences** folder contains the orthogroups that were found to be single copy *and* present in all the species included in the analysis. *These genes are ideal for the downstream phylogenetic analyses*.
 
