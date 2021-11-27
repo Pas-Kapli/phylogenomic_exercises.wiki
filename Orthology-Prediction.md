@@ -229,13 +229,13 @@ rm scripts.tar.gz
 we can use the ```OGFilter.py```, to select a broader range of orthogroups given a threshold on i) the maximum number of copies per orthogroup per species, and ii) the minimum percentage of species per orthogroup. The script parses the Orthogroups.GeneCount.tsv file in the "Orthogroups" folder and identifies the orthogroups that pass our selection criteria, e.g.:
 
 ```
-cd LONG_BRANCHES
+cd LONG_BRANCHES/OrthoFinder/Results_Oct24
 cp ../scripts/OGFilter.py .
-python3 OGFilter.py -g Orthogroups/Orthogroups.GeneCount.tsv -s Orthogroup_Sequences/ -o output_0.9_2 -max_dupl 2 -min_species 0.9 
+python3 ../../../scripts/OGFilter.py -g Orthogroups/Orthogroups.GeneCount.tsv -s Orthogroup_Sequences/ -o output_0.9_2 -max_dupl 2 -min_species 0.9 
 ```
 _The script is written by Mattia Giacomelli and Paschalis Natsidis and it is available also [here](https://github.com/pnatsi/OGFilter)_
 
-In this case, the selected orthogroups will have up to two copies for 90% of the species in our dataset. After running the script a folder "output_0.9_2 folder" will contain the selected orthogroup sequences.
+In this case, the selected orthogroups will have up to two copies for 90% of the species in our dataset. After running the script a folder "output_0.9_2" within your Results* folder will contain the selected orthogroup sequences in fasta format.
 
 ## Remove paralogs for selected orthogroups
 If we have allowed multiple copies per gene (i.e., ```-max_dupl``` > 1)  we run the risk of including out-paralogs in our dataset. 
@@ -249,8 +249,10 @@ To identify and remove paralog sequences, we first need to infer gene-trees. Sub
 
 ### Alignment mafft for all alignments in output_0.9_2
 ```
+cd output_0.9_2
 for i in *fa; do mafft $i > ${i}.aln; done
 ``` 
+Now in your folder, you much have the pre-aligned (*fa) and the aligned fasta files (*aln)
 
 ### Gene tree with raxml-ng:
 ```
@@ -259,15 +261,19 @@ for i in *aln; do iqtree -s $i -m LG+G; done
 This step takes too long so after verifying that it works, kill it with ```Ctl+C```. Within the "output_0.9_2" folder download the data as follows:
 ```
 wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/long_gene_trees.tar.gz?raw=true > long_gene_trees.tar.gz
+tar -xvzf long_gene_trees.tar.gz
 ```
-for the equivalent gene-trees for the short-branches dataset replace the HTTP link with this one: https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/short_gene_trees.tar.gz?raw=true
+After extracting the files you should now have in your folder another set of files ending in *treefile.
+
+_for the equivalent gene-trees for the short-branches dataset replace the HTTP link with this one: https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/short_gene_trees.tar.gz?raw=true_
 
 ### Filter out paralogous copies
 
 Initially, we need to convert the fasta files such that each sequence is printed in a single line:
 ```
-for i in *fa; do ~/Orthology_prediction_exercise/scripts/fasta_sl.py $i; done
+for i in *fa; do ../../../../scripts/fasta_sl.py $i; done
 ```
+After this, you should see with `ls` another set of files in your folder finishing in *sl
 
 Within the output folder we create a new directory and do the following:
 ```
@@ -278,13 +284,13 @@ cp OG*sl parafilter/
 cp OG*file parafilter/
 ```
 
-Once these are ready we run the actual script that removes the paralog copies
+Once these steps are done we run the actual script that removes the paralog copies
 ```
 python3 ~/Orthology_prediction_exercise/scripts/ParaFilter.py -f parafilter/fastas.txt -t parafilter/trees.txt -w parafilter/ -n 6
 ```
 The filtered orthogroups will be in the parafilter folder with a suffix *.new
 
-We can count the number of sequences prior and post-filtering to get an idea of how many sequences were removed:
+We can count the number of sequences prior (*sl) and post-filtering (*new) to get an idea of how many sequences were removed:
 ```
 cd parafilter
 grep ">" *sl | wc -l
@@ -292,12 +298,13 @@ grep ">" *sl | wc -l
 grep ">" *new | wc -l
 1458
 ```
+602 sequences (2060-1458) were removed in total as paralogous sequences.
 
-At this point, we have identified orthogroups, we have selected a subset after specific criteria, and removed out-paralogs.
-
-An overview of the results suggests that using the set of slower evolving taxa yields better results
+**At this point, we have identified orthogroups, we have selected a subset after specific criteria, and removed out-paralogs.**
 
 # Interpretation of Results
+
+An overview of the results suggests that using the set of slower evolving taxa yields better results
 
 ### 1. Several statistics suggest that orthogroups identifies with "Longs" are more split compared to "Shorts"
 ```
