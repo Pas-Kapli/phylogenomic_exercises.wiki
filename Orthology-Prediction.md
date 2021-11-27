@@ -146,9 +146,9 @@ FN_Orthogroups: /d/home3/kaplipa/Paschalis_AA/LONG_BRANCHES/OrthoFinder/Results_
 ls Comparative_Genomics_Statistics
 Orthogroups_SpeciesOverlaps.tsv  Statistics_Overall.tsv  Statistics_PerSpecies.tsv
 ```
-The *Statistics_Overall.tsv* file contains a great number of intuitively understood statistics. An important piece of information that helps us evaluate the efficiency of the analysis is the "Percentage of genes in orthogroups" This informs us that > 90% of the sequences we provided were assigned to orthogroups, which is very good, particularly considering how divergent the involved species are. 
-
-Another interesting piece of information is in the last block that shows the frequency of orthogroup size per species number. If orthogroups of single species are two many we might want to consider improving our species sampling.  
+The *Statistics_Overall.tsv* file contains a great number of intuitively understood statistics. 
+* An important piece of information that helps us evaluate the efficiency of the analysis is the "Percentage of genes in orthogroups" This informs us that > 90% of the sequences we provided were assigned to orthogroups, which is very good, particularly considering how divergent the involved species are. 
+* Another interesting piece of information is in the last block that shows the frequency of orthogroup size per species number. If orthogroups of single species are two many we might want to consider improving our species sampling.  
 ```
 Number of species	6
 Number of genes	310853
@@ -207,9 +207,11 @@ Number of species in orthogroup	Number of orthogroups
 ```
 [comment]: <> ( I had the same in a figure before https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/figures/screen_output2.png)
 
-* The **Single_Copy_Orthologue_Sequences** folder contains the orthogroups that were found to be single copy *and* present in all the species included in the analysis. *These genes are ideal for the downstream phylogenetic analyses*.
+* The **Single_Copy_Orthologue_Sequences** folder contains the orthogroups that were found to be single copy *and* present in all the species included in the analysis. **_These genes are ideal for downstream phylogenetic analyses_**.
 
-* The **Orthogroups** folder contains information per orthologous group (e.g., how many copies per species, which exact sequence codes for each species correspond to each group etc.). The **Orthogroup_Sequences** is the main output of Orthofinder, that is the actual sequences of the orthogroups identified in the run. 
+* The **Orthogroups** folder contains information per orthologous group (e.g., how many copies per species, which exact sequence codes for each species correspond to each group etc.). The most interesting file is the "Orthogroups.GeneCount.tsv" file that shows how many gene copies it found per species and orthogroup.
+
+* The **Orthogroup_Sequences** is the main output of Orthofinder, that is the actual sequences of the orthogroups identified in the run. 
 
 # Select orthogroups under specific criteria
 In an ideal case, the single-copy orthologues (strict orthogroups) are several and we can stop our quest for orthologs at the Orthofinder run. This can be the case when the taxa we are working on are closely related. 
