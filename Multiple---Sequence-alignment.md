@@ -74,7 +74,7 @@ etc.
 
 
 ## AlignStat
-Use [AlignStat](http://alignstat.science.latrobe.edu.au/) to compare the different alignments.
+Use [AlignStat](http://alignstat.science.latrobe.edu.au/) in your browser to compare the different alignments.
 
 Load two of the selected alignments and click on the "Stack category proportions" and the "Calculate column score" boxes (as shown below).
 
@@ -82,7 +82,7 @@ Load two of the selected alignments and click on the "Stack category proportions
 <img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/alignment/alignstat_web.png" class="centerImage" alt="drawing" width="500"/>
 <br/>
 
-AlignStat prints an overall score which is the sum of the matched alignment sites across alignments.
+AlignStat prints an overall score which is the sum of the matched alignment sites across two alignments.
 
 <br/><br/>
 <img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/alignment/match_summary.png" class="centerImage" alt="drawing" width="700"/>
