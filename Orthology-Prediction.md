@@ -230,12 +230,18 @@ we can use the ```OGFilter.py```, to select a broader range of orthogroups given
 
 ```
 cd LONG_BRANCHES/OrthoFinder/Results_Oct24
-cp ../scripts/OGFilter.py .
 python3 ../../../scripts/OGFilter.py -g Orthogroups/Orthogroups.GeneCount.tsv -s Orthogroup_Sequences/ -o output_0.9_2 -max_dupl 2 -min_species 0.9 
 ```
 _The script is written by Mattia Giacomelli and Paschalis Natsidis and it is available also [here](https://github.com/pnatsi/OGFilter)_
 
-In this case, the selected orthogroups will have up to two copies for 90% of the species in our dataset. After running the script a folder "output_0.9_2" within your Results* folder will contain the selected orthogroup sequences in fasta format.
+In this case, the selected orthogroups will have up to two copies for 90% of the species in our dataset. After running the script a folder "output_0.9_2" within your Results* folder will contain the selected orthogroup sequences in fasta format. You can check them with `ls` and count how many they are:
+
+```
+ls output_0.9_2
+OG0007799.fa  OG0008966.fa  OG0009199.fa ....
+ls output_0.9_2 | wc -l
+393
+```
 
 ## Remove paralogs for selected orthogroups
 If we have allowed multiple copies per gene (i.e., ```-max_dupl``` > 1)  we run the risk of including out-paralogs in our dataset. 
@@ -254,7 +260,7 @@ for i in *fa; do mafft $i > ${i}.aln; done
 ``` 
 Now in your folder, you much have the pre-aligned (*fa) and the aligned fasta files (*aln)
 
-### Gene tree with raxml-ng:
+### Gene tree with raxml-ng or iqtree:
 ```
 for i in *aln; do iqtree -s $i -m LG+G; done
 ```
@@ -268,8 +274,7 @@ After extracting the files you should now have in your folder another set of fil
 _for the equivalent gene-trees for the short-branches dataset replace the HTTP link with this one: https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/short_gene_trees.tar.gz?raw=true_
 
 ### Filter out paralogous copies
-
-Initially, we need to convert the fasta files such that each sequence is printed in a single line:
+To run the "Paraphylter.py" script we need for first convert the fasta files such that each sequence is printed in a single line:
 ```
 for i in *fa; do ../../../../scripts/fasta_sl.py $i; done
 ```
@@ -286,7 +291,7 @@ cp OG*file parafilter/
 
 Once these steps are done we run the actual script that removes the paralog copies
 ```
-python3 ~/Orthology_prediction_exercise/scripts/ParaFilter.py -f parafilter/fastas.txt -t parafilter/trees.txt -w parafilter/ -n 6
+python3 ../../../../scripts/ParaFilter/ParaFilter.py -f parafilter/fastas.txt -t parafilter/trees.txt -w parafilter/ -n 6
 ```
 The filtered orthogroups will be in the parafilter folder with a suffix *.new
 
@@ -298,7 +303,7 @@ grep ">" *sl | wc -l
 grep ">" *new | wc -l
 1458
 ```
-602 sequences (2060-1458) were removed in total as paralogous sequences.
+602 sequences (2060-1458) were removed in total as paralogous sequences in the "Long" dataset.
 
 **At this point, we have identified orthogroups, we have selected a subset after specific criteria, and removed out-paralogs.**
 
