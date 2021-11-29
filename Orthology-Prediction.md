@@ -93,7 +93,7 @@ Finally, with ```-t``` we define the number of threads to be used for the diamon
 
 The command for running Orthofinder (while being you are in your home directory) is:
 ```
-OrthoFinder/orthofinder -t 1 -og -f LONG_BRANCHES
+~/Share/OrthoFinder_source/orthofinder.py -t 1 -og -f LONG_BRANCHES
 ```
 *A detailed description of all Orthofinder options can be found [here](https://github.com/davidemms/OrthoFinder#what-orthofinder-provides)*
 
