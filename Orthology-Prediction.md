@@ -230,7 +230,7 @@ we can use the ```OGFilter.py```, to select a broader range of orthogroups given
 
 ```
 cd LONG_BRANCHES/OrthoFinder/Results_Oct24
-python3 ../../../scripts/OGFilter.py -g Orthogroups/Orthogroups.GeneCount.tsv -s Orthogroup_Sequences/ -o output_0.9_2 -max_dupl 2 -min_species 0.9 
+/usr/bin/python3 ../../../scripts/OGFilter.py -g Orthogroups/Orthogroups.GeneCount.tsv -s Orthogroup_Sequences/ -o output_0.9_2 -max_dupl 2 -min_species 0.9 
 ```
 _The script is written by Mattia Giacomelli and Paschalis Natsidis and it is available also [here](https://github.com/pnatsi/OGFilter)_
 
@@ -291,7 +291,7 @@ cp OG*file parafilter/
 
 Once these steps are done we run the actual script that removes the paralog copies
 ```
-python3 ../../../../scripts/ParaFilter/ParaFilter.py -f parafilter/fastas.txt -t parafilter/trees.txt -w parafilter/ -n 6
+/usr/bin/python3 ../../../../scripts/ParaFilter/ParaFilter.py -f parafilter/fastas.txt -t parafilter/trees.txt -w parafilter/ -n 6
 ```
 The filtered orthogroups will be in the parafilter folder with a suffix *.new
 
