@@ -240,7 +240,7 @@ In this case, the selected orthogroups will have up to two copies for 90% of the
 ls output_0.9_2
 OG0007799.fa  OG0008966.fa  OG0009199.fa ....
 ls output_0.9_2 | wc -l
-393
+249
 ```
 
 ## Remove paralogs for selected orthogroups
