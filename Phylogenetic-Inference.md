@@ -93,7 +93,7 @@ The commands perform the following tasks:
 2. With [iqtree](http://www.iqtree.org/) we compare each of the ML trees to the true tree used in the simulations ("guide.tre"). The comparison will be done by means of the [Robinson-Foulds](https://en.wikipedia.org/wiki/Robinson%E2%80%93Foulds_metric) (RF) distance. The iqtree produces a file "100sites_best_trees.txt.rfdist" that contains the pairwise RF distance among the guide and the ML trees. 
 3. With `grep` we find in the *rfdist file how often the ML tree was identical to the ML trees, i.e., the RF distance between them was 0 (in other words no bipartition differed between them).
 
-if you got a result go ahead and delete the raxml files (we will produce many more files in the next step and we want to keep the folder tidy) :
+if you got a result go ahead and delete the raxml files (we will produce many more files in the next steps and we want to keep the folder tidy) :
 ```
 rm *.raxml.*
 ```
