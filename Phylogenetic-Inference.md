@@ -143,7 +143,7 @@ rm 100*
 
 
 ### Next steps
-**1. Repeat the procedure for 1000 and 5000 sites**
+**1. Repeat the procedure for 1000 and 10000 sites**
 
 In the MCbase.dat file change `4 100 100` to `4 1000 100` and `4 10000 100` correspondingly (use a text editor or the following commands):
 ```
