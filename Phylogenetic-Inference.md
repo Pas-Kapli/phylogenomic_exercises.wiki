@@ -15,8 +15,8 @@ Ultimately we want to fill in the following table:
 <img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/phylogenies/table1.png" class="centerImage" alt="drawing" width="600"/>
 <br/>
 
-For data simulated under the JC model, how many were were correct when inferred with Maximum Likelihood (ML) under the correct model (JC) and when inferred with Maximum Parsimony (MP). 
-For data simulated under the JC+G model, how many were were correct when inferred with Maximum Likelihood (ML) under the correct model (JC+G) and when inferred with wrong model (JC). 
+For data simulated under the JC model, how many were correct when inferred with Maximum Likelihood (ML) under the correct model (JC) and when inferred with Maximum Parsimony (MP). 
+For data simulated under the JC+G model, how many were correct when inferred with Maximum Likelihood (ML) under the correct model (JC+G) and when inferred with wrong model (JC). 
 
 
 #### Create the  folder system:
