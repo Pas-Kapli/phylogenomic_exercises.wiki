@@ -102,7 +102,7 @@ The command for running Orthofinder (while being you are in your home directory)
 The commands for these are:
 ```
 cd LONG_BRANCHES
-cd Orthofinder
+cd OrthoFinder
 rm -r Results_*
 wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/long_Results_Oct24.tar.gz?raw=true > long_Results_Oct24.tar.gz
 tar -xvzf long_Results_Oct24.tar.gz
