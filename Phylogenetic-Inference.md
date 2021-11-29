@@ -88,17 +88,18 @@ iqtree -rf guide.tre 100sites_best_trees.txt
 grep " 0" 100sites_best_trees.txt.rfdist | wc -l
 ```
 
-if you got a result go ahead and delete the raxml files:
+The commands perform the following tasks:
+1. collect all the Maximum likelihood trees (ending in *raxml.bestTree) in a single file ("100sites_best_trees.txt")
+2. With [iqtree](http://www.iqtree.org/) we compare each of the ML trees to the true tree used in the simulations ("guide.tre"). The comparison will be done by means of the [Robinson-Foulds](https://en.wikipedia.org/wiki/Robinson%E2%80%93Foulds_metric) (RF) distance. The iqtree produces a file "100sites_best_trees.txt.rfdist" that contains the pairwise RF distance among the guide and the ML trees. 
+3. With `grep` we find in the *rfdist file how often the ML tree was identical to the ML trees, i.e., the RF distance between them was 0 (in other words no bipartition differed between them).
+
+if you got a result go ahead and delete the raxml files (we will produce many more files in the next step and we want to keep the folder tidy) :
 ```
 rm *.raxml.*
 ```
 
 
-The commands perform the following tasks:
-1. collect all the ML trees in a single file ("100sites_best_trees.txt")
-2. delete all the raxml output files (we will make many more later and deleting them will help us keep the directory tidy)
-3. we will compare each of the ML trees to the true tree used in the simulations ("guide.tre"). The comparison will be done by means of the [Robinson-Foulds](https://en.wikipedia.org/wiki/Robinson%E2%80%93Foulds_metric) (RF) distance. We will use [iqtree](http://www.iqtree.org/) to calculate the RF values; if two trees are identical the RF distance will be 0.
-4. Count in the output file from the previous step (ending in *rfdist) the number of times the RF distance was 0. This is equal to the number of ML trees that are identical to the true tree.
+
 
 #### Maximum Parsimony:
 For each of the alignments, we will also run a Maximum Parsimony analysis. First, we need to convert the phylip formatted alignments from before to nexus and add the "paup block" at the end of the alignment (i.e., the commands that instruct the program PAUP how to do the maximum parsimony analysis). For the conversion, we will use the "convert_phy_nex.sh" script that we downloaded at the beginning. 
