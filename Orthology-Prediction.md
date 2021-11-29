@@ -220,7 +220,7 @@ However, the deeper the divergence among the samples the fewer the single-copy w
 
 Let's first download a set of scripts that we will need:
 ```
-cd Orthology_prediction_exercise
+cd ~/Orthology_prediction_exercise
 wget -cO - https://github.com/Pas-Kapli/assets/blob/master/physalia_material/orthology/tutorial/scripts.tar.gz?raw=true > scripts.tar.gz
 tar -xvzf scripts.tar.gz
 rm scripts.tar.gz
