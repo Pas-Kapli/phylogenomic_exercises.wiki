@@ -6,6 +6,15 @@ The **inner branches** have lengths of t1=0.2
 
 Therefore, the tree topology with branch lengths can be specified as:   `((1:0.1,2:0.1):0.2,(3:0.1,4:0.1):0.2);`
 
+The site is in PHYLIP Format:
+```
+4 1
+1 A
+2 G
+3 Y
+4 G
+```
+
 We will use the **K80 model** with the parameter kappa=2.
 
 The following **python script** does this calculation and prints out the conditional probability vectors at each node, and the total log-L for the tree for this single site.
