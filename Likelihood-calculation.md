@@ -2,7 +2,7 @@ We will calculate the log-likelihood for one site given the **rooted** topology 
 
 The **terminal branches** have lengths of t1=0.1 
 
-The **inner branches** have lengths of t1=0.2 
+The **inner** (non-terminal) branches have lengths of t2=0.2 
 
 Therefore, the tree topology with branch lengths can be specified as:   `((1:0.1,2:0.1):0.2,(3:0.1,4:0.1):0.2);`
 
@@ -40,17 +40,19 @@ d = k+2
 # equilibrium base frequencies
 pi = [0.25,0.25,0.25,0.25]
 
-# Instantaneous rate matrix.
-#              T  C  A  G
+# Instantaneous rate matrix Q.
+#               T   C   A   G
 Q = np.array([[-d,  k,  1,  1],     # T
               [ k, -d,  1,  1],     # C
               [ 1,  1, -d,  k],     # A
               [ 1,  1,  k, -d]])    # G
 
 # We divide all elements of the matrix by d (in this case 4).
-# This is to scale the rate of change (sum of off-diagonal elements in each row, or d) to 1 to reflect 1 substitution / site.
+# That is to scale the rate of change (sum of off-diagonal elements in each row, or d) to 1 to reflect 1 substitution / site.
 Q = Q / d
 
+# This following function calculates an inner node partial vector using the vectors
+# of its two children, and with branch lengths t1 and t2 respectively to each child.
 def partial(vec1, vec2, t1, t2):
   # calculate the transition probability matrices P(t1) and P(t2)
   Pt1 = scipy.linalg.expm(Q*t1)
