@@ -3,10 +3,10 @@
 In this tutorial, we will use simulated data to observe the impact of model specification in phylogenetic inference. 
 For the simulations, we will use a four-taxon phylogeny that is vulnerable to long-branch attraction artefacts. For the phylogenetic inference, we will use the maximum parsimony (MP) that does not account for rate heterogeneity across taxa and maximum likelihood (ML) that does. For ML we will try both the correct and some misspecified substitution models and try to interpret the results. We will also use different data sizes to identify in which cases the model and method choice results in systematic errors.
 
-Tree that we will use for the simulations "LBA_tree.png"
+Tree that we will use for the simulations:
 
 <br/><br/>
-<img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/phylogenies/LBA_tree.png" class="centerImage" alt="drawing" width="300"/>
+<img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/phylogenies/LBA_tree3.png" class="centerImage" alt="drawing" width="500"/>
 <br/>
 
 Ultimately we want to fill in the following table:
@@ -73,9 +73,13 @@ cat 100sites.aa
 ```
 The alignments are in phylip format, ie., in the first line we see the number of sequences (4) and the alignment length (100). Followed by a single line per species name and corresponding sequence. 
 
-#### Run Maximum Likelihood phylogenetic inference
+#### Run Maximum Likelihood (ML) phylogenetic inference
 
-For each of the 100 alignments, we will run an ML analysis with [raxml-ng](https://github.com/amkozlov/raxml-ng). We will use a for loop to perform the same analysis for all the alignments. We will assume the correct model (i.e. matching the simulation model),
+A basic command for inferring an ML tree with [raxml-ng](https://github.com/amkozlov/raxml-ng) looks like this:
+**raxml-ng --msa alignment.phy --model GTR+G --threads 2**
+With `--msa` we define the alignment for the analysis it can be in phylip or fasta format. With `--model` we determine the substitution model and with the `--threads` we define how many threads of our computer we want to allow the analysis to occupy. 
+
+We will use a "for loop" to perform the same ML analysis with raxml-ng for each of the alignments we simulated. We will assume the correct model (i.e. matching the simulation model):
 ```
 for i in 100sites.*; do raxml-ng --msa $i --model JC --threads 1; done
 ```
