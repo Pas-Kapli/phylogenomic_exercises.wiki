@@ -101,9 +101,11 @@ raxml-ng --evaluate --opt-model off --opt-branches off --tree tree.txt --msa sit
 
 to obtain the same result with RAxML-NG.
 
-**Note 1:** that the specified options **disable** branch length optimization and substitution model parameters optimization. That way we should get the same log-Likelihood as in the python script.
+**Note 1:** The specified options **disable** branch length optimization and substitution model parameters optimization. That way we should get the same log-Likelihood as in the python script.
 
 **Note 2:** raxml-ng uses the parameterization of &alpha; and &beta; for the K80 model. The order of nucleotides in raxml is defined as A,C,G,T. The switch `--model K80{1/2}` tells raxml-ng to use the K80 with parameters 1 and 2, corresponding to the rates for A-C and A-G. Therefore, &alpha; = 2 (rate for transitions) and &beta; = 1 (rate for transversions).
+
+For more information on specifying model parameters in raxml-ng see the [wiki page on evolutionary models](https://github.com/amkozlov/raxml-ng/wiki/Input-data#evolutionary-model)
 
 The alignment (in this case site) we are using is in `site.txt`:
 
