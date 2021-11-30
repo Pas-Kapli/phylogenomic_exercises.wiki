@@ -115,7 +115,7 @@ For each of the alignments, we will also run a Maximum Parsimony analysis. First
 
 ```
 for i in 100sites.??; do ./convert_phy_nex.sh 100 $i > $i.nexus; done
-for i in 100sites.??.nexus; do paup4a166_ubuntu64 $i; done
+for i in 100sites.??.nexus; do paup4a168_ubuntu64 $i; done
 ```
 
 Check one of the nexus formatted alignments with `less`:
