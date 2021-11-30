@@ -198,27 +198,27 @@ Run raxml-ng for the entire alignment as a single partition and summarise result
 ``` 
 for i in LN2000_M0_tree1_codon123.fas.???; do raxml-ng --msa $i --model GTR+G --threads 1; done
 cat *bestTree > Best_trees_single_partition_GTRG.txt
-rm *.raxml.*
-iqtree -rf guide2.tree Best_trees_single_partition_GTRG.txt
+iqtree -rf guide2.tre Best_trees_single_partition_GTRG.txt
 grep " 0" Best_trees_single_partition_GTRG.txt.rfdist | wc -l
+rm *.raxml.* #Comment: make sure you got the result before deleting the files
 ```
 
 Run raxml-ng for the partitioned alignment per codon position with "linked" branch lengths across the three partitions
 ```
 for i in LN2000_M0_tree1_codon123.fas.???; do raxml-ng --msa $i --model part123_2000.txt --threads 1 --brlen linked; done
 cat *bestTree > Best_trees_3partitions_linked.txt
-rm *.raxml.*
-iqtree -rf guide2.tree Best_trees_3partitions_linked.txt
+iqtree -rf guide2.tre Best_trees_3partitions_linked.txt
 grep " 0" Best_trees_3partitions_linked.txt.rfdist | wc -l
+rm *.raxml.* #Comment: make sure you got the result before deleting the files
 ```
 
 Run raxml-ng for the partitioned alignment per codon position with "scaled" branch lengths across the three partitions
 ```
 for i in LN2000_M0_tree1_codon123.fas.???; do raxml-ng --msa $i --model part123_2000.txt --threads 1 --brlen scaled; done
 cat *bestTree > Best_trees_3partitions_scaled.txt
-rm *.raxml.*
-iqtree -rf guide2.tree Best_trees_3partitions_scaled.txt
+iqtree -rf guide2.tre Best_trees_3partitions_scaled.txt
 grep " 0" Best_trees_3partitions_scaled.txt.rfdist | wc -l
+rm *.raxml.* #Comment: make sure you got the result before deleting the files
 ```
 
 Which of the three runs was more accurate? Any idea why?
