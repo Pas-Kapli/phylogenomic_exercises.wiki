@@ -104,7 +104,7 @@ The commands perform the following tasks:
 
 if you got a result go ahead and delete the raxml files (we will produce many more files in the next steps and we want to keep the folder tidy) :
 ```
-rm *.raxml.*
+rm -f *.raxml.*
 ```
 
 
@@ -147,7 +147,7 @@ grep " 0" 100sites.PAUP_trees.txt.rfdist | wc -l
 
 if you got a result go ahead and delete the files:
 ```
-rm 100*
+rm -f 100*
 ```
 
 
@@ -209,7 +209,7 @@ for i in LN2000_M0_tree1_codon123.fas.???; do raxml-ng --msa $i --model GTR+G --
 cat *bestTree > Best_trees_single_partition_GTRG.txt
 iqtree -rf guide2.tre Best_trees_single_partition_GTRG.txt
 grep " 0" Best_trees_single_partition_GTRG.txt.rfdist | wc -l
-rm *.raxml.* #Comment: make sure you got the result before deleting the files
+rm -f *.raxml.* #Comment: make sure you got the result before deleting the files
 ```
 
 Run raxml-ng for the partitioned alignment per codon position with "scaled" branch lengths across the three partitions
@@ -218,7 +218,7 @@ for i in LN2000_M0_tree1_codon123.fas.???; do raxml-ng --msa $i --model part123_
 cat *bestTree > Best_trees_3partitions_scaled.txt
 iqtree -rf guide2.tre Best_trees_3partitions_scaled.txt
 grep " 0" Best_trees_3partitions_scaled.txt.rfdist | wc -l
-rm *.raxml.* #Comment: make sure you got the result before deleting the files
+rm -f *.raxml.* #Comment: make sure you got the result before deleting the files
 ```
 
 Which of the two sets of runs was more accurate? Any idea why?
