@@ -186,7 +186,7 @@ For this part of the exercise, we will use a set of alignments that were simulat
 <img src="https://github.com/Pas-Kapli/assets/blob/master/physalia_material/phylogenies/LBA_tree2.png" class="centerImage" alt="drawing" width="300"/>
 <br/>
 
-We will analyse the data at the nucleotide level under different conditions regarding the clustering of sites into partitions. We want to identify which approach is the most accurate and interpret why is that. 
+We will analyse the data at the nucleotide level under different conditions regarding the clustering of sites into partitions. We want to identify which approach is the most accurate and interpret why. 
 
 Go to the "Partitioned_Analysis" folder and download some files as shown below
 ```
@@ -207,15 +207,6 @@ grep " 0" Best_trees_single_partition_GTRG.txt.rfdist | wc -l
 rm *.raxml.* #Comment: make sure you got the result before deleting the files
 ```
 
-Run raxml-ng for the partitioned alignment per codon position with "linked" branch lengths across the three partitions
-```
-for i in LN2000_M0_tree1_codon123.fas.???; do raxml-ng --msa $i --model part123_2000.txt --threads 1 --brlen linked; done
-cat *bestTree > Best_trees_3partitions_linked.txt
-iqtree -rf guide2.tre Best_trees_3partitions_linked.txt
-grep " 0" Best_trees_3partitions_linked.txt.rfdist | wc -l
-rm *.raxml.* #Comment: make sure you got the result before deleting the files
-```
-
 Run raxml-ng for the partitioned alignment per codon position with "scaled" branch lengths across the three partitions
 ```
 for i in LN2000_M0_tree1_codon123.fas.???; do raxml-ng --msa $i --model part123_2000.txt --threads 1 --brlen scaled; done
@@ -225,5 +216,5 @@ grep " 0" Best_trees_3partitions_scaled.txt.rfdist | wc -l
 rm *.raxml.* #Comment: make sure you got the result before deleting the files
 ```
 
-Which of the three runs was more accurate? Any idea why?
-In which situations would you expect the "unlinked" branch lengths to be a good option?
+Which of the two sets of runs was more accurate? Any idea why?
+
