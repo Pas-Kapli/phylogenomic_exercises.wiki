@@ -1,7 +1,12 @@
 ## Phylogenetic inference exercise
 
 In this tutorial, we will use simulated data to observe the impact of model specification in phylogenetic inference. 
-For the simulations, we will use a four-taxon phylogeny that is vulnerable to long-branch attraction artefacts. For the phylogenetic inference, we will use the maximum parsimony (MP) that does not account for rate heterogeneity across taxa and maximum likelihood (ML) that does. For ML we will try both the correct and some misspecified substitution models and try to interpret the results. We will also use different data sizes to identify in which cases the model and method choice results in systematic errors.
+
+For the simulations, we will use a four-taxon phylogeny that is vulnerable to long-branch attraction artefacts. 
+
+For the phylogenetic inference, we will use the maximum parsimony (MP) that does not account for rate heterogeneity across taxa and maximum likelihood (ML) that does. 
+
+For ML we will try both the correct and some misspecified substitution models and try to interpret the results. We will also use different data sizes to identify in which cases the model and method choice results in systematic errors.
 
 Tree that we will use for the simulations:
 
