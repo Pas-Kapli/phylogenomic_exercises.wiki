@@ -17,7 +17,7 @@ The site is in PHYLIP Format:
 
 We will use the **K80 model** with the parameter kappa=2.
 
-The following **python script** does this calculation and prints out the conditional probability vectors at each node, and the total log-L for the tree for this single site.
+The following [python script](https://raw.githubusercontent.com/Pas-Kapli/assets/master/physalia_material/phylogenies/lh-example.py) (also shown below) does this calculation and prints out the conditional probability vectors at each node, and the total log-L for the tree for this single site.
 
 ```python
 #!/usr/bin/python3
