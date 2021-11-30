@@ -1,0 +1,112 @@
+We will calculate the log-likelihood for one site given the **rooted** topology ((1,2),(3,4)).
+
+The **terminal branches** have lengths of t1=0.1 
+
+The **inner branches** have lengths of t1=0.2 
+
+Therefore, the tree topology with branch lengths can be specified as:   `((1:0.1,2:0.1):0.2,(3:0.1,4:0.1):0.2);`
+
+We will use the **K80 model** with the parameter kappa=2.
+
+The following **python script** does this calculation and prints out the conditional probability vectors at each node, and the total log-L for the tree for this single site.
+
+```python
+#!/usr/bin/python3
+
+import numpy as np
+import scipy
+import math
+import sys
+from scipy import linalg
+
+# define the two types of branch lengths
+t1 = 0.1
+t2 = 0.2
+
+# k parameter (alpha/beta) for the K80 model
+# d is adjusted such that the rows of Q-matrix sum to 0
+k = 2
+d = k+2
+
+# equilibrium base frequencies
+pi = [0.25,0.25,0.25,0.25]
+
+# Instantaneous rate matrix.
+#              T  C  A  G
+Q = np.array([[-d,  k,  1,  1],     # T
+              [ k, -d,  1,  1],     # C
+              [ 1,  1, -d,  k],     # A
+              [ 1,  1,  k, -d]])    # G
+
+# We divide all elements of the matrix by d (in this case 4).
+# This is to scale the rate of change (sum of off-diagonal elements in each row, or d) to 1 to reflect 1 substitution / site.
+Q = Q / d
+
+def partial(vec1, vec2, t1, t2):
+  # calculate the transition probability matrices P(t1) and P(t2)
+  Pt1 = scipy.linalg.expm(Q*t1)
+  Pt2 = scipy.linalg.expm(Q*t2)
+
+  # Pt1@vec1 means: dot product of P(t1) dot vec1
+  # multiplication * means pairwise product
+  return ((Pt1@vec1)*(Pt2@vec2))
+
+if __name__ == "__main__":
+  
+  # set the tip vector probabilities
+  v1 = np.array([0,0,1,0])
+  v2 = np.array([0,0,0,1])
+  v3 = np.array([1,1,0,0])
+  v4 = np.array([0,0,0,1])
+
+  # calculate vector for node 5
+  print("Conditional likelihood vector for node 5:")
+  v5 = partial(v3,v4,t1,t1)
+  print(v5, end="\n\n")
+
+  # calculate vector for node 6
+  print("Conditional likelihood vector for node 6:")
+  v6 = partial(v1,v2,t1,t1)
+  print(v6, end="\n\n")
+
+  # calculate vector for node 7
+  print("Conditional likelihood vector for node 7:")
+  v7 = partial(v5,v6,t2,t2)
+  print(v7, end="\n\n")
+
+  # calculate the likelihood
+  L = sum(v7*pi)
+  logL = math.log(L)
+  print("log-Likelihood:")
+  print(logL)
+```
+
+Run the python script, and inspect the calculated log-L value.
+
+Now attempt to run raxml-ng using this command:
+```bash
+raxml-ng --evaluate --opt-model off --opt-branches off --tree tree.txt --msa site.txt --model K80{1/2} --redo
+```
+
+to obtain the same result with RAxML-NG.
+
+Note that the specified options **disable** branch length optimization and substitution model parameters optimization. That way we should get the same log-Likelihood as in the python script.
+
+The alignment (in this case site) we are using is in `site.txt`:
+
+```
+4 1
+1 A
+2 G
+3 Y
+4 G
+```
+The tree.txt file contains the newick tree with branch lengths:
+`((1:0.1,2:0.1):0.2,(3:0.1,4:0.1):0.2);`
+
+Now, try to turn on branch length optimization in RAxML-NG:
+```bash
+raxml-ng --evaluate --opt-model off --opt-branches off --tree tree.txt --msa site.txt --model K80{1/2} --redo
+```
+
+and re-run the analysis to obtain another tree with optimized branch lengths and better log-L. Try to change the python script to accommodate the new branch lengths. 
